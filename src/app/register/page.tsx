@@ -1,14 +1,22 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays, MapPin, Building2, ArrowLeft, Mail, Phone } from "lucide-react";
+import { CalendarDays, MapPin, Building2, ArrowLeft, Mail, Phone, Check, X } from "lucide-react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
-import { siteConfig, contactDetails, pricing } from "@/data/site-content";
-import { Check } from "lucide-react";
+import {
+  siteConfig,
+  nextSummit,
+  contactDetails,
+  passes2027,
+  passIncludes2027,
+  passExcludes2027,
+} from "@/data/site-content";
 
+// 2027 delegate registration: room and sector, then payment (card or bank
+// transfer). Records go to the 2027 registrations table in Airtable.
 export const metadata: Metadata = {
-  title: `Register | ${siteConfig.metaTitle}`,
-  description: `Register your interest for the ${siteConfig.eventName}, ${siteConfig.dates}, ${siteConfig.venue}, Guangzhou, China.`,
+  title: `Register | ${nextSummit.metaTitle}`,
+  description: `Register for the ${nextSummit.eventName}, ${nextSummit.dates}, ${nextSummit.venue}, ${nextSummit.city}. Delegate pass from $1,500 with 5 nights at the hotel.`,
 };
 
 export default function RegisterPage() {
@@ -42,19 +50,19 @@ export default function RegisterPage() {
               MEEI Program · Registration
             </p>
             <h1 className="font-heading text-3xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Register Your Interest
+              Register for the 2027 Summit
             </h1>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              {siteConfig.eventName}
+              {nextSummit.eventName}
             </p>
             <div className="mt-4 flex flex-wrap gap-4 text-xs text-[var(--text-secondary)]">
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="h-3.5 w-3.5 text-[var(--green-primary)]" aria-hidden="true" />
-                {siteConfig.dates}
+                {nextSummit.dates}
               </span>
               <span className="flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5 text-[var(--green-primary)]" aria-hidden="true" />
-                {siteConfig.venue}
+                {nextSummit.venue}
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-[var(--green-primary)]" aria-hidden="true" />
@@ -87,29 +95,47 @@ export default function RegisterPage() {
             <aside className="flex flex-col gap-6 lg:col-span-4">
               {/* Delegate pass summary */}
               <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
-                <h3 className="mb-1 font-heading text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                  Delegate Pass
+                <h3 className="mb-3 font-heading text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                  2027 Delegate Pass
                 </h3>
-                <div className="mb-3 flex items-baseline gap-2">
-                  <span className="font-heading text-2xl font-bold text-[var(--text-primary)]">
-                    {pricing.amount}
-                  </span>
-                  <span className="text-xs font-semibold text-[var(--green-bright)]">
-                    {pricing.currency}
-                  </span>
-                  <span className="text-[11px] text-[var(--text-secondary)]">{pricing.note}</span>
-                </div>
+                <ul className="mb-4 flex flex-col divide-y divide-[var(--border)]">
+                  {passes2027.map((pass) => (
+                    <li key={pass.id} className="flex items-baseline justify-between gap-3 py-2">
+                      <span>
+                        <span className="block text-sm font-semibold text-[var(--text-primary)]">{pass.name}</span>
+                        <span className="block text-[11px] text-[var(--text-secondary)]">{pass.roomNote}</span>
+                      </span>
+                      <span className="font-heading text-xl font-bold text-[var(--text-primary)]">
+                        {pass.priceDisplay}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
                 <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--green-bright)]">
                   What&apos;s included
                 </p>
-                <ul className="flex flex-col gap-1.5">
-                  {pricing.includes.map((f, i) => (
-                    <li key={i} className="flex items-start gap-1.5">
+                <ul className="mb-4 flex flex-col gap-1.5">
+                  {passIncludes2027.map((f) => (
+                    <li key={f} className="flex items-start gap-1.5">
                       <Check className="mt-0.5 h-3 w-3 shrink-0 text-[var(--green-bright)]" aria-hidden="true" />
                       <span className="text-[11px] leading-relaxed text-[var(--text-secondary)]">{f}</span>
                     </li>
                   ))}
                 </ul>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--gold)]">
+                  Not included
+                </p>
+                <ul className="flex flex-col gap-1.5">
+                  {passExcludes2027.map((f) => (
+                    <li key={f} className="flex items-start gap-1.5">
+                      <X className="mt-0.5 h-3 w-3 shrink-0 text-[var(--gold)]" aria-hidden="true" />
+                      <span className="text-[11px] leading-relaxed text-[var(--text-secondary)]">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-[var(--border)] pt-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  Paid in full before arrival, by card or bank transfer. Your place is confirmed once payment is complete.
+                </p>
               </div>
 
               {/* Contact fallback */}

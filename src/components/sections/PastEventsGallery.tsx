@@ -5,11 +5,9 @@ import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { gallery2026 } from "@/data/site-content";
 
-const PHOTOS = Array.from({ length: 8 }, (_, i) => ({
-  src: `/images/past-events/event-${i + 1}.jpg`,
-  alt: `MEEI past event photo ${i + 1}`,
-}));
+const PHOTOS = gallery2026;
 
 export default function PastEventsGallery() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -42,17 +40,17 @@ export default function PastEventsGallery() {
 
   return (
     <section
-      id="past-events"
+      id="gallery"
       className="py-20 lg:py-28"
       style={{ background: "#050806" }}
-      aria-labelledby="past-events-heading"
+      aria-labelledby="gallery-heading"
     >
       <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="mb-10 lg:mb-12">
-          <SectionEyebrow className="mb-3">Past Events</SectionEyebrow>
-          <SectionHeading id="past-events-heading">
-            A Look Back at{" "}
-            <span className="text-[var(--green-bright)]">What We&apos;ve Built</span>
+          <SectionEyebrow className="mb-3">Guangzhou · 19 October 2026</SectionEyebrow>
+          <SectionHeading id="gallery-heading">
+            Inside the{" "}
+            <span className="text-[var(--green-bright)]">2026 Summit</span>
           </SectionHeading>
         </div>
 
@@ -63,7 +61,7 @@ export default function PastEventsGallery() {
               key={photo.src}
               type="button"
               onClick={() => setOpenIndex(i)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-bright)]"
+              className="group relative aspect-[3/2] overflow-hidden rounded-xl border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-bright)]"
               aria-label={`Open ${photo.alt} in viewer`}
             >
               <Image
@@ -85,7 +83,7 @@ export default function PastEventsGallery() {
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label="Past event photo viewer"
+          aria-label="2026 summit photo viewer"
           onClick={close}
         >
           {/* Close */}

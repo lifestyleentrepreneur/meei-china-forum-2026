@@ -1,4 +1,5 @@
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { nextSummit } from "@/data/site-content";
 import SecondaryButton from "@/components/ui/SecondaryButton";
 
 export default function CtaSection() {
@@ -33,7 +34,7 @@ export default function CtaSection() {
 
       <div className="relative z-10 mx-auto max-w-8xl px-4 text-center sm:px-6 lg:px-8 xl:px-12">
         <p className="mb-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-[var(--green-bright)]">
-          Guangzhou · April 2027
+          Guangzhou · {nextSummit.dates}
         </p>
         <h2
           id="cta-heading"
@@ -43,11 +44,11 @@ export default function CtaSection() {
           <span className="text-[var(--gold)]">Shape Tomorrow</span>
         </h2>
         <p className="mx-auto mb-10 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
-          Join the conversation around sustainable Africa–China trade, investment, manufacturing, and industrial cooperation.
+          Meet the Chinese companies in your sector, at the Canton Fair, at the summit and on the factory floor.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <PrimaryButton href="/waitlist" className="min-w-[200px]">
-            Join the Waitlist
+          <PrimaryButton href="/register" className="min-w-[200px]">
+            Register Now
           </PrimaryButton>
           <SecondaryButton href="/#contact">
             Contact the Organizers

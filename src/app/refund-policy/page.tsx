@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, X } from "lucide-react";
-import { siteConfig, pricing, contactDetails } from "@/data/site-content";
+import {
+  siteConfig,
+  nextSummit,
+  contactDetails,
+  passes2027,
+  passIncludes2027,
+  passExcludes2027,
+} from "@/data/site-content";
 
+// Same refund terms as 2026 (70% back on a visa refusal); the package section
+// shows the 2027 passes.
 export const metadata: Metadata = {
   title: `Payment & Visa Refund Disclaimer | ${siteConfig.siteName}`,
-  description: `Payment terms and visa refund policy for the ${siteConfig.eventName}, ${siteConfig.venueCity}.`,
+  description: `Payment terms and visa refund policy for the ${nextSummit.eventName}, ${nextSummit.city}.`,
 };
 
 const legalEntity = "MEEI HUB DANIŞMANLIK TİCARET LİMİTED ŞİRKETİ, Istanbul, Türkiye";
@@ -37,7 +46,7 @@ export default function RefundPolicyPage() {
           Payment &amp; Visa Refund Disclaimer
         </h1>
         <p className="mb-8 text-sm text-[var(--text-secondary)]">
-          {siteConfig.eventName} · {siteConfig.venueCity} · {siteConfig.dates}
+          {nextSummit.eventName} · {nextSummit.city} · {nextSummit.dates}
         </p>
 
         <p className="mb-10 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -52,11 +61,17 @@ export default function RefundPolicyPage() {
               1. Package Fee
             </h2>
             <p className="mb-4">
-              The Summit Pass is priced at{" "}
-              <span className="font-semibold text-[var(--text-primary)]">
-                {pricing.currency} {pricing.amount.replace("$", "")}
-              </span>{" "}
-              per delegate.
+              The Summit Delegate Pass is priced per delegate at{" "}
+              {passes2027.map((pass, i) => (
+                <span key={pass.id}>
+                  {i > 0 && " or "}
+                  <span className="font-semibold text-[var(--text-primary)]">
+                    USD {pass.priceDisplay.replace("$", "")}
+                  </span>{" "}
+                  ({pass.name.toLowerCase()})
+                </span>
+              ))}
+              , paid in full before arrival.
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -65,7 +80,7 @@ export default function RefundPolicyPage() {
                   What&apos;s included
                 </p>
                 <ul className="flex flex-col gap-1.5">
-                  {pricing.includes.map((item) => (
+                  {passIncludes2027.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--green-bright)]" aria-hidden="true" />
                       <span>{item}</span>
@@ -78,7 +93,7 @@ export default function RefundPolicyPage() {
                   Not included
                 </p>
                 <ul className="flex flex-col gap-1.5">
-                  {pricing.excludes.map((item) => (
+                  {passExcludes2027.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--gold)]" aria-hidden="true" />
                       <span>{item}</span>

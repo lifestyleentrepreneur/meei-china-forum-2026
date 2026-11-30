@@ -8,8 +8,11 @@ const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/heic", "applica
 export async function POST(req: Request) {
   const token = process.env.AIRTABLE_TOKEN;
   const baseId = process.env.AIRTABLE_BASE_ID;
-  const table = process.env.AIRTABLE_REGISTRATIONS_TABLE || "Registrations";
-  const proofFieldId = process.env.AIRTABLE_PROOF_FIELD_ID || "fld9814XVQnSsDJN0";
+  // Proof uploads come from the 2027 payment step, so they go to the 2027
+  // registrations table ("Proof of Payment" field id below).
+  const table =
+    process.env.AIRTABLE_REGISTRATIONS_2027_TABLE || "Registrations-AfricaChinaSummit-2027";
+  const proofFieldId = process.env.AIRTABLE_PROOF_2027_FIELD_ID || "fldzBQppzItTShMMI";
 
   if (!token || !baseId) {
     return NextResponse.json(
@@ -74,7 +77,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 2. Mark the registration as Paid (awaiting manual verification).
+    // 2. Flag the registration for the team to verify the transfer.
     const patchRes = await fetch(
       `${AIRTABLE_API}/${baseId}/${encodeURIComponent(table)}/${recordId}`,
       {
@@ -83,7 +86,10 @@ export async function POST(req: Request) {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ fields: { "Payment Status": "Paid" }, typecast: true }),
+        body: JSON.stringify({
+          fields: { "Payment Status": "Proof uploaded", "Payment Method": "Bank transfer" },
+          typecast: true,
+        }),
       }
     );
     if (!patchRes.ok) {

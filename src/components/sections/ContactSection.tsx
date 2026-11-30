@@ -1,4 +1,4 @@
-import { Phone, Mail, Globe, MapPin, QrCode } from "lucide-react";
+import { Phone, Mail, Globe, MapPin } from "lucide-react";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contactDetails, nextSummit } from "@/data/site-content";
@@ -96,20 +96,22 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* QR code placeholder */}
+          {/* Registration QR code (desktop visitors can carry on from their phone) */}
           <div className="flex flex-col items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--surface)] p-8">
-            <div
-              className="mb-4 flex h-32 w-32 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--background-elevated)]"
-              role="img"
-              aria-label="Registration QR code, to be added"
-            >
-              <QrCode className="h-12 w-12 text-[var(--text-secondary)]" aria-hidden="true" />
+            <div className="mb-4 rounded-lg bg-white p-2">
+              <img
+                src="/images/qr-register.svg"
+                alt="QR code linking to 2027 registration at chinasummit.meeihub.com/register"
+                width={144}
+                height={144}
+                className="h-36 w-36"
+              />
             </div>
             <p className="text-center font-body text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-              Registration QR Code
+              Scan to Register for 2027
             </p>
             <p className="mt-1 text-center text-[11px] text-[var(--text-secondary)]">
-              QR code will be available when registration opens.
+              chinasummit.meeihub.com/register
             </p>
           </div>
         </div>

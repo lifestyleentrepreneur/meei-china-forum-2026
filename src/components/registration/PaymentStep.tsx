@@ -14,7 +14,7 @@ import {
   CreditCard,
   ExternalLink,
 } from "lucide-react";
-import { paymentConfig } from "@/data/site-content";
+import { paymentConfig, passes2027 } from "@/data/site-content";
 
 function waLink(number: string, message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -52,17 +52,30 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 export default function PaymentStep({
   recordId,
   name,
+  email,
+  room,
 }: {
   recordId: string | null;
   name: string;
+  email: string;
+  room: string;
 }) {
+  const pass = passes2027.find((p) => p.id === room) ?? passes2027[0];
+  // Stripe payment links accept a prefilled email and a reference, so each card
+  // payment can be matched to its Airtable registration.
+  const cardParams = new URLSearchParams();
+  if (email) cardParams.set("prefilled_email", email);
+  if (recordId) cardParams.set("client_reference_id", recordId);
+  const cardQuery = cardParams.toString();
+  const cardUrl = cardQuery ? `${pass.stripeUrl}?${cardQuery}` : pass.stripeUrl;
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState<"idle" | "uploading" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [acknowledged, setAcknowledged] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const waMessage = `Hello MEEI Program, I'm ${name || "a delegate"}. I've completed my registration for the China–Africa Business & Investment Summit and would like to submit my proof of payment.`;
+  const waMessage = `Hello MEEI Program, I'm ${name || "a delegate"}. I've registered for the China–Africa Business & Investment Summit 2027 (${pass.name}, ${pass.priceDisplay}) and would like to submit my proof of payment.`;
+  const rateMessage = `Hello MEEI Program, I'm ${name || "a delegate"}. I've registered for the China–Africa Business & Investment Summit 2027 (${pass.name}, ${pass.priceDisplay}). What is the amount to pay in naira or lira?`;
 
   const handleUpload = async () => {
     if (!file || !recordId) return;
@@ -127,10 +140,10 @@ export default function PaymentStep({
           Amount due
         </p>
         <p className="mt-1 font-heading text-3xl font-bold text-[var(--text-primary)]">
-          {paymentConfig.total}
+          {pass.priceDisplay} USD
         </p>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Pay the equivalent shown for the account you use.
+          Delegate Pass, {pass.name}: 5 nights at the hotel and the full programme
         </p>
       </div>
 
@@ -206,13 +219,13 @@ export default function PaymentStep({
           </div>
         </div>
         <a
-          href={paymentConfig.stripeUrl}
+          href={cardUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-bright)]"
           style={{ background: "linear-gradient(135deg, #078442 0%, #00A85A 100%)" }}
         >
-          Pay {paymentConfig.total} by card
+          Pay {pass.priceDisplay} by card
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -241,9 +254,20 @@ export default function PaymentStep({
                 <span className="font-body text-sm font-semibold text-[var(--text-primary)]">
                   {acc.currency}
                 </span>
-                <span className="font-heading text-sm font-bold text-[var(--green-bright)]">
-                  {acc.amount}
-                </span>
+                {acc.showsPassPrice ? (
+                  <span className="font-heading text-sm font-bold text-[var(--green-bright)]">
+                    {pass.priceDisplay}
+                  </span>
+                ) : (
+                  <a
+                    href={waLink(paymentConfig.whatsapp[0].number, rateMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-[var(--green-bright)] hover:underline"
+                  >
+                    Ask us the amount
+                  </a>
+                )}
               </div>
               <div className="divide-y divide-[var(--border)]">
                 {acc.bank && <CopyRow label="Bank" value={acc.bank} />}

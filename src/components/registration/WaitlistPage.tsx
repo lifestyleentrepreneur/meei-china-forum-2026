@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays, MapPin, Building2, ArrowLeft, Mail, Phone, Check, BellRing } from "lucide-react";
+import { CalendarDays, MapPin, Building2, ArrowLeft, ArrowRight, Mail, Phone, Check, BellRing } from "lucide-react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
 import LanguageSwitcher from "@/components/registration/LanguageSwitcher";
 import { registrationCopy, locales, type Locale } from "@/components/registration/registration-copy";
@@ -41,6 +41,15 @@ export function waitlistMetadata(locale: Locale): Metadata {
   };
 }
 
+// Registration opened on 1 December 2026. The waitlist stays up (printed QR
+// codes and FR/ZH visitors land here), with a banner pointing to /register,
+// which is English only for now.
+const registrationOpenBanner: Record<Locale, { text: string; cta: string }> = {
+  en: { text: "Registration for April 2027 is open.", cta: "Register now" },
+  fr: { text: "Les inscriptions pour avril 2027 sont ouvertes (formulaire en anglais).", cta: "S'inscrire" },
+  zh: { text: "2027年4月峰会现已开放报名（英文表格）。", cta: "立即报名" },
+};
+
 export default function WaitlistPage({ locale }: { locale: Locale }) {
   const copy = registrationCopy[locale];
   const t = copy.waitlistPage;
@@ -70,6 +79,22 @@ export default function WaitlistPage({ locale }: { locale: Locale }) {
       </header>
 
       <main id="main-content">
+        {/* Registration is open */}
+        <div className="border-b border-[var(--green-primary)] bg-[var(--green-dark)]/30">
+          <div className="mx-auto flex max-w-8xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 text-center sm:px-6 lg:px-8 xl:px-12">
+            <span className="text-sm font-medium text-[var(--text-primary)]">
+              {registrationOpenBanner[locale].text}
+            </span>
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--green-bright)] px-4 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              {registrationOpenBanner[locale].cta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
         {/* Page header */}
         <div className="border-b border-[var(--border)] bg-[var(--surface)] py-12">
           <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 xl:px-12">

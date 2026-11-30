@@ -4,10 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Calendar, ArrowRight } from "lucide-react";
 import CountdownTimer from "@/components/ui/CountdownTimer";
-import { siteConfig, nextSummit } from "@/data/site-content";
+import { nextSummit, focusSectors2027 } from "@/data/site-content";
+
+// Hero background: an AI-generated Guangzhou skyline at dusk (Nano Banana Pro,
+// 2026-11-30), under a light emerald-black veil so the white text reads.
+const TONE = {
+  china: "#EF5340",
+  africa: "#4CC85A",
+  accent: "#D2A74F",
+};
 
 export default function HeroSection() {
-  // "14–18 April 2027" → days: "14–18", month: "April", year: "2027"
+  // "14–19 April 2027" → days: "14–19", month: "April", year: "2027"
   const [dateDays, dateMonth = "", dateYear = ""] = nextSummit.dates.split(" ");
 
   return (
@@ -16,24 +24,25 @@ export default function HeroSection() {
       className="relative min-h-screen w-full overflow-hidden bg-[#020705]"
       aria-label="China–Africa Business & Investment Summit 2027, hero"
     >
-      {/* ── Full-bleed background image (China–Africa scene) ── */}
+      {/* ── Full-bleed background: Guangzhou skyline. Phones see a narrow
+           slice, so it shifts left to keep the Canton Tower in view. ── */}
       <Image
-        src="/images/hero-china-africa.png"
+        src="/images/hero-guangzhou-skyline.jpg"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover"
+        className="object-cover object-center max-md:object-[6%_50%]"
         aria-hidden="true"
       />
 
-      {/* ── Light veil: keeps the photo bright while lifting black text ── */}
+      {/* ── Veil: keeps the white text readable on the photo ── */}
       <div
         className="absolute inset-0"
         aria-hidden="true"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.42) 45%, rgba(255,255,255,0.55) 78%, rgba(255,255,255,0.2) 90%, rgba(255,255,255,0) 100%)",
+            "linear-gradient(to bottom, rgba(2,10,6,0.55) 0%, rgba(2,10,6,0.42) 40%, rgba(2,10,6,0.55) 75%, rgba(2,10,6,0.3) 90%, rgba(2,10,6,0) 100%)",
         }}
       />
 
@@ -60,12 +69,12 @@ export default function HeroSection() {
                 className="mb-5 block font-bold leading-[0.92] tracking-[0.02em]"
                 style={{ fontSize: "clamp(3.2rem, 9vw, 8rem)" }}
               >
-                <span style={{ color: "#AE301E" }}>China</span>
-                <span className="text-black">&nbsp;–&nbsp;</span>
-                <span style={{ color: "#26461A" }}>Africa</span>
+                <span style={{ color: TONE.china }}>China</span>
+                <span className="text-white">&nbsp;–&nbsp;</span>
+                <span style={{ color: TONE.africa }}>Africa</span>
               </span>
               <span
-                className="block font-semibold tracking-[0.06em] text-black"
+                className="block font-semibold tracking-[0.06em] text-white"
                 style={{ fontSize: "clamp(1.5rem, 3.6vw, 3.2rem)" }}
               >
                 Business &amp; Investment Summit
@@ -130,27 +139,31 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Theme */}
-            <div className="mb-12 max-w-3xl">
+            {/* Positioning: what the 2027 summit offers, and the five sectors */}
+            <div className="mb-12 max-w-4xl">
               <p
-                className="mb-2 font-semibold uppercase tracking-[0.12em]"
-                style={{ fontFamily: "var(--font-oswald)", fontSize: "clamp(1.25rem, 2.6vw, 2rem)" }}
+                className="mb-5 font-semibold uppercase tracking-[0.08em]"
+                style={{ fontFamily: "var(--font-oswald)", fontSize: "clamp(1.15rem, 2.2vw, 1.6rem)" }}
               >
-                <span style={{ color: "#26461A" }}>Theme:&nbsp;</span>
-                <span className="text-black">{siteConfig.theme}</span>
+                <span style={{ color: TONE.accent }}>Business &amp; investment opportunities</span>
+                <span className="text-white"> in five sectors</span>
               </p>
-              <p
-                className="font-body leading-relaxed text-black/80"
-                style={{ fontSize: "clamp(1.05rem, 1.7vw, 1.35rem)" }}
-              >
-                {siteConfig.themeDescription}
-              </p>
+              <ul className="flex flex-wrap justify-center gap-2" role="list" aria-label="Focus sectors">
+                {focusSectors2027.map((sector) => (
+                  <li
+                    key={sector.id}
+                    className="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-body text-xs font-semibold text-white backdrop-blur-sm sm:text-[13px]"
+                  >
+                    {sector.shortTitle}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* ── CTA ── */}
             <div className="flex flex-col items-center gap-4">
               <Link
-                href="/waitlist"
+                href="/register"
                 className="inline-flex items-center justify-center gap-2.5 rounded-full px-10 py-5 text-lg font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                 style={{
                   background:
@@ -158,11 +171,11 @@ export default function HeroSection() {
                   boxShadow: "0 10px 40px rgba(7,132,66,0.45)",
                 }}
               >
-                Join the 2027 Waitlist
+                Register Now
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
-              <p className="font-body text-xs font-medium text-black/70">
-                Venue, programme and pricing will be announced soon.
+              <p className="font-body text-xs font-medium text-white/70">
+                Double room $1,500 · Single room $2,000 · 5 nights at the hotel included
               </p>
             </div>
 

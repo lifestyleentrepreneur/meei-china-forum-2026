@@ -64,11 +64,11 @@ export default function OpportunitiesPage() {
             Back to Summit
           </Link>
           <Link
-            href="/waitlist"
+            href="/register"
             className="inline-flex items-center rounded-full font-body text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95"
             style={{ background: "#2ca640", padding: "9px 20px" }}
           >
-            Join Waitlist
+            Register
           </Link>
         </div>
       </header>
@@ -123,17 +123,17 @@ export default function OpportunitiesPage() {
                   Ready to Attend MEEI 2027?
                 </h2>
                 <p className="font-body text-sm leading-relaxed" style={{ color: "#9DA89F" }}>
-                  Join the waitlist for the China–Africa Business &amp;
-                  Investment Summit, 14–18 April 2027, Guangzhou, and be the
-                  first to know when registration opens.
+                  Registration is open for the China–Africa Business &amp;
+                  Investment Summit, {nextSummit.dates}, Guangzhou: $1,500 with
+                  a double room, $2,000 with a single room.
                 </p>
               </div>
               <Link
-                href="/waitlist"
+                href="/register"
                 className="group inline-flex shrink-0 items-center gap-2 rounded-xl font-body text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95"
                 style={{ background: "#2ca640", padding: "14px 32px" }}
               >
-                Join the Waitlist
+                Register Now
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -208,11 +208,11 @@ function Intro({ sticky }: { sticky: boolean }) {
 
       {/* Register CTA */}
       <Link
-        href="/waitlist"
+        href="/register"
         className="group mb-3 flex w-full items-center justify-center gap-2 rounded-xl font-body text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95"
         style={{ background: "#2ca640", padding: "13px 24px" }}
       >
-        Join the Waitlist
+        Register Now
         <ArrowRight
           className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
           aria-hidden="true"

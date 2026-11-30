@@ -1,14 +1,21 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { AlertCircle, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
-import { contactDetails, paymentConfig, countries } from "@/data/site-content";
+import { useState, useRef, useEffect } from "react";
+import { AlertCircle, Check, Loader2, MessageCircle } from "lucide-react";
+import {
+  contactDetails,
+  paymentConfig,
+  countries,
+  passes2027,
+  focusSectors2027,
+} from "@/data/site-content";
 import PaymentStep from "@/components/registration/PaymentStep";
 import RegistrationConfirmed from "@/components/registration/RegistrationConfirmed";
 import { registrationCopy, type Locale, type RegistrationCopy } from "@/components/registration/registration-copy";
 import { countryLabels } from "@/data/countries-i18n";
 
-// "standard": paid delegate pass (visa question + payment step).
+// "standard": paid 2027 delegate pass (room, sectors, visa question, then the
+// payment step). English only for now.
 // "in-china": selected participants already in China — no visa, no payment.
 // "waitlist": next-edition waitlist — visa question kept, no payment.
 export type RegistrationVariant = "standard" | "in-china" | "waitlist";
@@ -23,6 +30,9 @@ interface FormData {
   company: string;
   jobTitle: string;
   industry: string;
+  room: string;
+  sectors: string[];
+  roommate: string;
   b2bInterest: string;
   needsVisa: boolean;
   dietary: string;
@@ -40,6 +50,9 @@ const initialForm: FormData = {
   company: "",
   jobTitle: "",
   industry: "",
+  room: "",
+  sectors: [],
+  roommate: "",
   b2bInterest: "",
   needsVisa: false,
   dietary: "",
@@ -49,8 +62,27 @@ const initialForm: FormData = {
 
 type Errors = Partial<Record<keyof FormData, string>>;
 
-function validate(data: FormData, t: RegistrationCopy["form"]["errors"]): Errors {
+// Copy for the 2027 delegate-only fields (the /register page is English only).
+const delegateCopy = {
+  passLegend: "Choose your pass",
+  passNote: "Both passes include 5 nights at the Vienna International Hotel and the full programme.",
+  roomError: "Please choose your room.",
+  sectorsLabel: "Your sector(s)",
+  sectorsHint: "Pick every sector you want to do business in. We use it to match you with Chinese companies.",
+  sectorsError: "Please choose at least one sector.",
+  otherSector: "Other (tell us in the notes)",
+  roommate: "Sharing with someone you know? (optional)",
+  roommatePlaceholder: "Their full name. Leave empty and we will pair you with another delegate.",
+  submit: "Continue to payment",
+};
+
+function validate(
+  data: FormData,
+  t: RegistrationCopy["form"]["errors"],
+  delegate: boolean
+): Errors {
   const errors: Errors = {};
+  if (delegate && !data.room) errors.room = delegateCopy.roomError;
   if (!data.firstName.trim()) errors.firstName = t.firstName;
   if (!data.lastName.trim()) errors.lastName = t.lastName;
   if (!data.email.trim()) {
@@ -61,6 +93,7 @@ function validate(data: FormData, t: RegistrationCopy["form"]["errors"]): Errors
   if (!data.phone.trim()) errors.phone = t.phone;
   if (!data.country.trim()) errors.country = t.country;
   if (!data.nationality.trim()) errors.nationality = t.nationality;
+  if (delegate && data.sectors.length === 0) errors.sectors = delegateCopy.sectorsError;
   if (!data.b2bInterest) errors.b2bInterest = t.b2bInterest;
   if (!data.consent) errors.consent = t.consent;
   return errors;
@@ -75,6 +108,7 @@ export default function RegistrationForm({
 }) {
   const inChina = variant === "in-china";
   const waitlist = variant === "waitlist";
+  const delegate = !inChina && !waitlist;
   const t = registrationCopy[locale].form;
   // [stored English value, displayed label]
   const countryOptions = locale === "en" ? countries.map((c) => [c, c]) : countryLabels[locale];
@@ -85,6 +119,32 @@ export default function RegistrationForm({
   const [recordId, setRecordId] = useState<string | null>(null);
   const [touched, setTouched] = useState<Partial<Record<keyof FormData, boolean>>>({});
   const firstErrorRef = useRef<HTMLElement | null>(null);
+
+  // Links from the pass cards preselect a room: /register?room=single
+  useEffect(() => {
+    if (!delegate) return;
+    const room = new URLSearchParams(window.location.search).get("room");
+    if (passes2027.some((p) => p.id === room)) {
+      setForm((f) => (f.room ? f : { ...f, room: room as string }));
+    }
+  }, [delegate]);
+
+  const clearError = (field: keyof FormData) =>
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+
+  const toggleSector = (sector: string) => {
+    setForm((f) => ({
+      ...f,
+      sectors: f.sectors.includes(sector)
+        ? f.sectors.filter((s) => s !== sector)
+        : [...f.sectors, sector],
+    }));
+    clearError("sectors");
+  };
 
   const set = (field: keyof FormData) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -112,7 +172,7 @@ export default function RegistrationForm({
       Object.keys(form).map((k) => [k, true])
     ) as Partial<Record<keyof FormData, boolean>>;
     setTouched(allTouched);
-    const errs = validate(form, t.errors);
+    const errs = validate(form, t.errors, delegate);
     setErrors(errs);
 
     if (Object.keys(errs).length > 0) {
@@ -167,6 +227,8 @@ export default function RegistrationForm({
       <PaymentStep
         recordId={recordId}
         name={`${form.firstName} ${form.lastName}`.trim()}
+        email={form.email.trim()}
+        room={form.room}
       />
     );
   }
@@ -225,6 +287,88 @@ export default function RegistrationForm({
         ref={firstErrorRef as React.RefObject<HTMLFormElement>}
       >
         <div className="space-y-6">
+          {/* Pass and room (2027 delegates) */}
+          {delegate && (
+            <fieldset className="space-y-3">
+              <legend className="font-heading text-sm font-semibold uppercase tracking-wider text-[var(--green-bright)]">
+                {delegateCopy.passLegend}{" "}
+                <span className="text-[var(--red-primary)]" aria-hidden="true">*</span>
+              </legend>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-required="true">
+                {passes2027.map((pass, i) => {
+                  const selected = form.room === pass.id;
+                  return (
+                    <label
+                      key={pass.id}
+                      className={`relative flex cursor-pointer flex-col rounded-sm border p-4 transition-colors ${
+                        selected
+                          ? "border-[var(--green-bright)] bg-[var(--green-dark)]/25"
+                          : "border-[var(--border)] bg-[var(--background-elevated)] hover:border-[var(--green-primary)]"
+                      }`}
+                    >
+                      <input
+                        id={i === 0 ? "field-room" : undefined}
+                        type="radio"
+                        name="room"
+                        value={pass.id}
+                        checked={selected}
+                        onChange={() => {
+                          setForm((f) => ({ ...f, room: pass.id }));
+                          clearError("room");
+                        }}
+                        className="sr-only"
+                      />
+                      <span className="flex items-center justify-between gap-3">
+                        <span className="font-body text-sm font-semibold text-[var(--text-primary)]">
+                          {pass.name}
+                        </span>
+                        <span
+                          className={`flex h-5 w-5 items-center justify-center rounded-full border ${
+                            selected
+                              ? "border-[var(--green-bright)] bg-[var(--green-bright)]"
+                              : "border-[var(--border)]"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {selected && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+                        </span>
+                      </span>
+                      <span className="mt-1 font-heading text-2xl font-bold text-[var(--text-primary)]">
+                        {pass.priceDisplay}
+                        <span className="ml-1.5 align-middle font-body text-xs font-semibold text-[var(--green-bright)]">
+                          USD
+                        </span>
+                      </span>
+                      <span className="mt-1 text-xs text-[var(--text-secondary)]">{pass.roomNote}</span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="text-xs text-[var(--text-secondary)]">{delegateCopy.passNote}</p>
+              {errors.room && touched.room && (
+                <p id="err-room" className={errorClass} role="alert">
+                  <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                  {errors.room}
+                </p>
+              )}
+              {form.room === "double" && (
+                <div>
+                  <label htmlFor="field-roommate" className={labelClass}>
+                    {delegateCopy.roommate}
+                  </label>
+                  <input
+                    id="field-roommate"
+                    type="text"
+                    value={form.roommate}
+                    onChange={set("roommate")}
+                    className={inputClass("roommate")}
+                    placeholder={delegateCopy.roommatePlaceholder}
+                  />
+                </div>
+              )}
+            </fieldset>
+          )}
+
           {/* Personal info */}
           <fieldset className="space-y-4">
             <legend className="font-heading text-sm font-semibold uppercase tracking-wider text-[var(--green-bright)]">
@@ -433,6 +577,41 @@ export default function RegistrationForm({
               </div>
             </div>
 
+            {delegate ? (
+              <div>
+                <span className={`${labelClass} block`}>
+                  {delegateCopy.sectorsLabel}{" "}
+                  <span className="text-[var(--red-primary)]" aria-hidden="true">*</span>
+                </span>
+                <p className="mb-2 mt-0.5 text-xs text-[var(--text-secondary)]">{delegateCopy.sectorsHint}</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {[
+                    ...focusSectors2027.map((s) => [s.title, s.title] as const),
+                    ["Other", delegateCopy.otherSector] as const,
+                  ].map(([value, label], i) => (
+                    <label
+                      key={value}
+                      className="flex cursor-pointer items-start gap-2.5 rounded-sm border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-2.5 transition-colors hover:border-[var(--green-primary)]"
+                    >
+                      <input
+                        id={i === 0 ? "field-sectors" : undefined}
+                        type="checkbox"
+                        checked={form.sectors.includes(value)}
+                        onChange={() => toggleSector(value)}
+                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[var(--green-bright)]"
+                      />
+                      <span className="text-sm text-[var(--text-secondary)]">{label}</span>
+                    </label>
+                  ))}
+                </div>
+                {errors.sectors && touched.sectors && (
+                  <p id="err-sectors" className={errorClass} role="alert">
+                    <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                    {errors.sectors}
+                  </p>
+                )}
+              </div>
+            ) : (
             <div>
               <label htmlFor="field-industry" className={labelClass}>
                 {t.industry}
@@ -450,6 +629,7 @@ export default function RegistrationForm({
                 ))}
               </select>
             </div>
+            )}
           </fieldset>
 
           {/* Summit preferences */}
@@ -596,7 +776,7 @@ export default function RegistrationForm({
                   ? t.submitInChina
                   : waitlist
                     ? t.submitWaitlist
-                    : t.submit}
+                    : delegateCopy.submit}
             </button>
             <p id="form-required-note" className="mt-2 text-[11px] text-[var(--text-secondary)]">
               {t.requiredBefore} <span className="text-[var(--red-primary)]">*</span> {t.requiredAfter}

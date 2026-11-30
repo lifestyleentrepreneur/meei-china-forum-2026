@@ -6,10 +6,13 @@ import { Menu, X, ArrowRight } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Speakers", href: "#speakers" },
   { label: "Agenda", href: "#agenda" },
-  { label: "Waitlist", href: "/waitlist" },
+  { label: "Sectors", href: "#sectors" },
+  { label: "About", href: "#about" },
+  { label: "Recap", href: "#recap-2026" },
+  { label: "Speakers", href: "#speakers" },
+  // Desktop shows the "Register" button instead, so this item is mobile-only.
+  { label: "Register", href: "/register", mobileOnly: true },
   { label: "Country Reps", href: "/country-rep", accent: true },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -89,7 +92,7 @@ export default function Header() {
               className="flex items-center gap-0.5 rounded-full border border-white/15 bg-black/30 px-1.5 py-1 shadow-xl backdrop-blur-lg"
               role="list"
             >
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.filter((item) => !("mobileOnly" in item && item.mobileOnly)).map((item) => {
                 const isActive = item.href === `#${activeSection}`;
                 return (
                   <li key={item.label}>
@@ -98,10 +101,10 @@ export default function Header() {
                       aria-current={isActive ? "true" : undefined}
                       className={
                         isActive
-                          ? "inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#063F32] shadow-sm transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 lg:px-4 lg:py-1.5 lg:text-sm"
+                          ? "inline-block whitespace-nowrap rounded-full bg-white px-2 py-1 text-xs font-semibold text-[#063F32] shadow-sm transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 lg:px-4 lg:py-1.5 lg:text-sm"
                           : "accent" in item && item.accent
-                          ? "inline-block rounded-full bg-[var(--green-bright)] px-3 py-1 text-xs font-semibold text-[#04150c] shadow-sm ring-1 ring-[var(--green-bright)]/40 transition-all duration-200 hover:bg-[var(--green-primary)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 lg:px-4 lg:py-1.5 lg:text-sm"
-                          : "inline-block rounded-full px-3 py-1 text-xs font-medium text-white/75 transition-all duration-200 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 lg:px-4 lg:py-1.5 lg:text-sm"
+                          ? "inline-block whitespace-nowrap rounded-full bg-[var(--green-bright)] px-2 py-1 text-xs font-semibold text-[#04150c] shadow-sm ring-1 ring-[var(--green-bright)]/40 transition-all duration-200 hover:bg-[var(--green-primary)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 lg:px-4 lg:py-1.5 lg:text-sm"
+                          : "inline-block whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium text-white/75 transition-all duration-200 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 lg:px-4 lg:py-1.5 lg:text-sm"
                       }
                     >
                       {item.label}
@@ -112,14 +115,14 @@ export default function Header() {
             </ul>
           </nav>
 
-          {/* ── Right: Waitlist button (desktop) + Hamburger (mobile) ── */}
+          {/* ── Right: Register button (desktop) + Hamburger (mobile) ── */}
           <div className="ml-auto flex items-center gap-3">
-            {/* Join Waitlist, desktop */}
+            {/* Register, desktop */}
             <Link
-              href="/waitlist"
+              href="/register"
               className="hidden items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#063F32] shadow-md transition-all duration-200 hover:bg-white/90 hover:shadow-lg active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 md:inline-flex lg:gap-2 lg:px-5 lg:py-2 lg:text-sm"
             >
-              Join Waitlist
+              Register
               <ArrowRight className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
             </Link>
 
@@ -217,11 +220,11 @@ export default function Header() {
 
           <div className="border-t border-white/10 px-4 pb-8 pt-4">
             <Link
-              href="/waitlist"
+              href="/register"
               onClick={closeMobile}
               className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#063F32] shadow-md transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
             >
-              Join the Waitlist
+              Register Now
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

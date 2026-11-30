@@ -8,10 +8,10 @@ const BODY_COLOR = "#4A5E4F";
 const HEADING_COLOR = "#1C2E20";
 
 const bullets = [
-  "Expand your international business network",
-  "Explore trade and investment opportunities",
-  "Build sustainable industrial partnerships",
-  "Participate in practical market-focused conversations",
+  "Meet Chinese companies in your sector, at the Canton Fair and at the summit",
+  "Explore real business and investment opportunities between Africa and China",
+  "See production first-hand on factory visits",
+  "Leave with suppliers, partners and contacts you can follow up",
 ];
 
 export default function AboutSection() {
@@ -38,20 +38,19 @@ export default function AboutSection() {
 
             <div className="space-y-4 text-sm leading-relaxed" style={{ color: BODY_COLOR }}>
               <p>
-                The China–Africa Business &amp; Investment Summit 2027 is designed
-                to bring together stakeholders engaged in strengthening Africa–China
-                trade, investment, manufacturing, industrial cooperation, and
-                sustainable economic partnerships. Hosted in Guangzhou, one of
-                China&apos;s leading commercial and industrial hubs, the summit
-                offers a focused environment for meaningful dialogue and business
-                development.
+                The China–Africa Business &amp; Investment Summit 2027 is about
+                business and investment opportunities. For one week in
+                Guangzhou, one of China&apos;s leading commercial and industrial
+                hubs, African entrepreneurs and investors meet Chinese companies
+                in five sectors: renewable energy, agriculture, manufacturing and
+                construction materials, beauty and fashion, and automotive.
               </p>
               <p>
-                Organized by MEEI Program, the summit reflects a commitment to
-                building lasting, practical bridges between the African and Chinese
-                business ecosystems. From government dialogue to private-sector
-                matchmaking, the programme is structured to deliver actionable value
-                for every participant.
+                Organized by MEEI Program, the summit builds practical bridges
+                between the African and Chinese business ecosystems. The week is
+                timed with the opening of the Canton Fair, and every part of it,
+                from the B2B meetings to the factory visits, is organised around
+                the sectors delegates come for.
               </p>
             </div>
 
@@ -71,11 +70,11 @@ export default function AboutSection() {
 
             <div className="mt-8">
               <Link
-                href="/waitlist"
+                href="/register"
                 className="group inline-flex items-center gap-2.5 rounded-full px-8 py-4 font-body text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                 style={{ background: "linear-gradient(135deg, #078442 0%, #00A85A 100%)" }}
               >
-                Join the Waitlist
+                Register Now
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"

@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
+import { passes2027, focusSectors2027 } from "@/data/site-content";
 
 const AIRTABLE_API = "https://api.airtable.com/v0";
+// 2027 paid registrations have their own table, so the 2026 table is left as it
+// was. The in-China form (a 2026 page) still writes to the 2026 table.
+const REGISTRATIONS_2027_TABLE =
+  process.env.AIRTABLE_REGISTRATIONS_2027_TABLE || "Registrations-AfricaChinaSummit-2027";
+const SECTOR_OPTIONS = [...focusSectors2027.map((s) => s.title), "Other"];
 
 type RegistrationBody = {
   firstName?: string;
@@ -13,6 +19,9 @@ type RegistrationBody = {
   jobTitle?: string;
   industry?: string;
   preferredPass?: string;
+  room?: string;
+  sectors?: string[];
+  roommate?: string;
   b2bInterest?: string;
   visaInfo?: string;
   dietary?: string;
@@ -55,12 +64,28 @@ export async function POST(req: Request) {
   // Next-edition waitlist (April 2027): its own table. The waitlist form skips
   // dietary and notes, and the table has no pass or payment columns.
   const waitlist = data.registrationType === "waitlist";
+  // Paid 2027 delegate registration (the /register page).
+  const delegate2027 = !inChina && !waitlist;
+
+  const pass = passes2027.find((p) => p.id === data.room);
+  const sectors = Array.isArray(data.sectors)
+    ? data.sectors.filter((s) => SECTOR_OPTIONS.includes(s))
+    : [];
+  if (delegate2027 && (!pass || sectors.length === 0)) {
+    return NextResponse.json(
+      { error: "Please choose your room and at least one sector." },
+      { status: 400 }
+    );
+  }
+
   const table = waitlist
     ? process.env.AIRTABLE_WAITLIST_TABLE || "Waitlist-AfricaChinaSummit-2027"
-    : registrationsTable;
+    : delegate2027
+      ? REGISTRATIONS_2027_TABLE
+      : registrationsTable;
 
   // Map form fields -> Airtable column names (must match the base exactly).
-  const fields: Record<string, unknown> = {
+  const common: Record<string, unknown> = {
     "Full Name": fullName,
     "First Name": data.firstName.trim(),
     "Last Name": data.lastName.trim(),
@@ -70,20 +95,35 @@ export async function POST(req: Request) {
     Nationality: data.nationality ?? "",
     Company: data.company ?? "",
     "Job Title": data.jobTitle ?? "",
-    Industry: data.industry ?? "",
     "B2B Interest": data.b2bInterest ?? "",
     "Needs Visa Support": inChina ? "No (already in China)" : data.visaInfo ?? "",
     Consent: !!data.consent,
-    ...(waitlist
-      ? {}
-      : {
-          "Dietary Requirements": data.dietary ?? "",
-          Notes: data.notes ?? "",
-          "Preferred Pass": inChina ? "In-China Delegate (No Payment)" : "Delegate Pass",
-          // Left blank for in-China delegates so they stay out of payment follow-up.
-          ...(inChina ? {} : { "Payment Status": "Pending" }),
-        }),
   };
+
+  let fields: Record<string, unknown>;
+  if (delegate2027 && pass) {
+    fields = {
+      ...common,
+      "Room Type": pass.airtableRoom,
+      "Pass Price": pass.price,
+      Sectors: sectors,
+      Roommate: pass.id === "double" ? (data.roommate ?? "").trim() : "",
+      "Dietary Requirements": data.dietary ?? "",
+      Notes: data.notes ?? "",
+      "Payment Status": "Pending",
+      "Follow-up": "New",
+    };
+  } else if (waitlist) {
+    fields = { ...common, Industry: data.industry ?? "" };
+  } else {
+    fields = {
+      ...common,
+      Industry: data.industry ?? "",
+      "Dietary Requirements": data.dietary ?? "",
+      Notes: data.notes ?? "",
+      "Preferred Pass": "In-China Delegate (No Payment)",
+    };
+  }
 
   try {
     const res = await fetch(

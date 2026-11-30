@@ -11,6 +11,12 @@ import type {
   PartnerPlaceholder,
   MediaConfig,
   AgendaDay,
+  PastSpeaker,
+  Testimonial,
+  GalleryPhoto,
+  FocusSector,
+  ProgrammeDay2027,
+  Pass2027,
 } from "@/types";
 
 export const siteConfig = {
@@ -43,20 +49,333 @@ export const siteConfig = {
   themeColor: "#050806",
 };
 
-// Next edition, promoted on the homepage and collected through the /waitlist
-// page until registration opens. Venue, programme and pricing are not
-// confirmed yet, so the site shows them as "to be announced".
+// Next edition, promoted on the homepage. Dates, venue, sectors and programme
+// shape come from the organisers' strategy call of 21 November 2026: five
+// nights, arrival Wed 14 April, departure Mon 19 April, at the 2026 hotel (the
+// working venue). Registration opened on 1 December 2026 with two passes,
+// $1,500 (double room) and $2,000 (single room); see passes2027.
 export const nextSummit = {
   eventName: "China–Africa Business & Investment Summit 2027",
-  dates: "14–18 April 2027",
+  dates: "14–19 April 2027",
   dateStart: "2027-04-14",
-  dateEnd: "2027-04-18",
+  dateEnd: "2027-04-19",
   city: "Guangzhou, China",
-  venue: "Venue to be announced",
+  venue: "Vienna International Hotel",
+  venueAddress: siteConfig.venueAddress,
+  positioning: "Business & investment opportunities in five sectors",
   metaTitle: "China–Africa Business & Investment Summit 2027 | MEEI Program",
   metaDescription:
-    "The China–Africa Business & Investment Summit returns to Guangzhou, China, on 14–18 April 2027. Join the waitlist to be the first to know when registration opens.",
+    "The China–Africa Business & Investment Summit returns to Guangzhou on 14–19 April 2027: the Canton Fair, a summit day with B2B meetings in five sectors, factory visits and an award night. Registration is open: $1,500 with a double room, $2,000 with a single room.",
 };
+
+// The five focus sectors agreed on 21 November 2026. Registration asks each
+// delegate to pick theirs, and the Chinese companies we invite come from these
+// sectors. Logistics and finance join as partners, not as sectors.
+export const focusSectors2027: FocusSector[] = [
+  {
+    id: "energy",
+    title: "Renewable Energy & Solar Technology",
+    shortTitle: "Renewable energy",
+    description:
+      "Solar panels, lithium batteries and power systems for markets that need reliable power.",
+  },
+  {
+    id: "agriculture",
+    title: "Agriculture & Agro-Processing",
+    shortTitle: "Agriculture",
+    description:
+      "Tractors, heavy equipment and food-processing machinery, from the field to the factory.",
+  },
+  {
+    id: "manufacturing",
+    title: "Manufacturing, Machinery & Construction Materials",
+    shortTitle: "Manufacturing & construction",
+    description:
+      "Production equipment, industrial machinery and building materials.",
+  },
+  {
+    id: "consumer",
+    title: "Beauty, Fashion & Consumer Products",
+    shortTitle: "Beauty & fashion",
+    description:
+      "Beauty products, fashion and everyday consumer goods to source and bring to market.",
+  },
+  {
+    id: "automotive",
+    title: "Automotive & Electric Mobility",
+    shortTitle: "Automotive & e-mobility",
+    description:
+      "Cars, electric vehicles and mobility solutions, straight from Chinese manufacturers.",
+  },
+];
+
+// Day-by-day plan from the 21 November call. Detailed timings are not public.
+// The Canton Fair's spring session usually opens on 15 April; confirm on
+// cantonfair.org.cn once the 2027 dates are official.
+export const programme2027: ProgrammeDay2027[] = [
+  {
+    id: "arrival",
+    date: "14",
+    weekday: "Wednesday",
+    title: "Arrival & Welcome Party",
+    description:
+      "Arrive in Guangzhou, check in and join the welcome briefing, then the welcome party at the hotel.",
+  },
+  {
+    id: "canton-fair",
+    date: "15",
+    weekday: "Thursday",
+    title: "Canton Fair, Opening Day",
+    description:
+      "Walk the Canton Fair on its opening day with our Chinese partners, and meet suppliers on the floor.",
+  },
+  {
+    id: "summit",
+    date: "16",
+    weekday: "Friday",
+    title: "The Summit",
+    description:
+      "The China–Africa Business & Investment Summit, with a B2B area organised by sector and Chinese companies exhibiting at their booths.",
+    flagship: true,
+  },
+  {
+    id: "factories",
+    date: "17",
+    weekday: "Saturday",
+    title: "Factory Visits",
+    description:
+      "See production first-hand and talk to the people who make the products you buy.",
+  },
+  {
+    id: "closing",
+    date: "18",
+    weekday: "Sunday",
+    title: "Closing Ceremony & Award Night",
+    description: "The week closes with the closing ceremony and award night.",
+  },
+  {
+    id: "departure",
+    date: "19",
+    weekday: "Monday",
+    title: "Check-Out & Departure",
+    description: "Check out and travel home with new partners and contacts.",
+  },
+];
+
+// The two 2027 passes, set by the organisers on 1 December 2026. Card payments
+// go through Stripe payment links on the MANDE account (Farel's), created the
+// same day; the site adds the delegate's email and Airtable record id to the
+// link so each payment can be matched to its registration.
+export const passes2027: Pass2027[] = [
+  {
+    id: "double",
+    name: "Double Room",
+    price: 1500,
+    priceDisplay: "$1,500",
+    roomNote: "Your room is shared with another delegate",
+    airtableRoom: "Double room (shared)",
+    stripeUrl: "https://buy.stripe.com/9B6aER9Qdb2y5y9cMQ8Ra0s",
+  },
+  {
+    id: "single",
+    name: "Single Room",
+    price: 2000,
+    priceDisplay: "$2,000",
+    roomNote: "A private room for you alone",
+    airtableRoom: "Single room",
+    stripeUrl: "https://buy.stripe.com/9B628l5zXb2y9Op9AE8Ra0t",
+  },
+];
+
+// What every 2027 pass includes. Only what the agreed programme and the room
+// options make certain: airport transfers and meals are not confirmed yet, so
+// they are not listed (see plan/open-questions.md in MEEI-Summit-2027).
+export const passIncludes2027 = [
+  "5 nights at the Vienna International Hotel, 14 to 19 April",
+  "Welcome party at the hotel",
+  "Canton Fair day with our Chinese partners",
+  "Summit day with B2B meetings in your sector",
+  "Factory visits",
+  "Closing ceremony and award night",
+  "Invitation letter and visa supporting documents",
+];
+
+export const passExcludes2027 = [
+  "International flights",
+  "Visa fees: you apply for your visa yourself",
+];
+
+export const registrationRules2027 = [
+  {
+    id: "room",
+    title: "Choose your room",
+    body: "$1,500 with a double room shared with another delegate, or $2,000 with a single room. Both include 5 nights at the hotel.",
+  },
+  {
+    id: "online",
+    title: "Paid in full, before arrival",
+    body: "Pay by card online or by bank transfer. Your place is confirmed once payment is complete. There is no payment on arrival.",
+  },
+  {
+    id: "sector",
+    title: "Choose your sector",
+    body: "Pick your sector when you register, so we can match you with the right companies.",
+  },
+  {
+    id: "visa",
+    title: "Visa documents",
+    body: "We send your invitation letter and supporting documents. You apply for your visa yourself.",
+  },
+];
+
+// ── The 2026 edition, shown on the homepage as proof for 2027 ──────────────
+// Facts come from the MEEI production files (programme, speaker backdrops,
+// appreciation letters). Quotes are word-for-word from the interview audio;
+// never paraphrase or invent one. Attendance and country counts are left out
+// on purpose until MEEI approves publishing them.
+
+export const edition2026 = {
+  summitDay: "19 October 2026",
+  venue: "Vienna International Hotel",
+  city: "Guangzhou, China",
+  theme: "From Dependency to Prosperity",
+  recapVideo: "/videos/summit-2026-recap.mp4",
+  recapPoster: "/images/summit-2026/recap-poster.jpg",
+  voicesVideo: "/videos/summit-2026-voices.mp4",
+  voicesPoster: "/images/summit-2026/voices-poster.jpg",
+  dayHighlights: [
+    "A welcome address by Dr. Daniel Deji Ayodele, President of MEEI Program",
+    "Keynotes by Lillian Wen and Dr. Tope Mark-Odigie, whose GROW framework took delegates “beyond importation”",
+    "High-Level Panel One on trade, finance, energy and market opportunities",
+    "A hands-on Practical AI for Business session",
+    "Business presentations, B2B networking and delegate certificates",
+  ],
+};
+
+export const gallery2026: GalleryPhoto[] = [
+  { src: "/images/summit-2026/gallery/01-closing-group-photo.jpg", alt: "Speakers and delegates in the closing group photo of the 2026 summit in Guangzhou" },
+  { src: "/images/summit-2026/gallery/02-welcome-address-dr-daniel.jpg", alt: "Dr. Daniel Deji Ayodele gives the welcome address" },
+  { src: "/images/summit-2026/gallery/03-keynote-lillian-wen.jpg", alt: "Lillian Wen delivers the opening keynote" },
+  { src: "/images/summit-2026/gallery/04-keynote-dr-tope.jpg", alt: "Dr. Tope Mark-Odigie delivers her keynote, Beyond Importation" },
+  { src: "/images/summit-2026/gallery/05-high-level-panel-one.jpg", alt: "High-Level Panel One on stage" },
+  { src: "/images/summit-2026/gallery/06-full-room-panel.jpg", alt: "A full room of delegates during the panel" },
+  { src: "/images/summit-2026/gallery/07-practical-ai-session.jpg", alt: "The Practical AI for Business session, seen from the stage" },
+  { src: "/images/summit-2026/gallery/08-networking-wechat.jpg", alt: "Delegates exchange WeChat contacts during networking" },
+  { src: "/images/summit-2026/gallery/09-delegates-applauding.jpg", alt: "Chinese delegates applauding a speaker" },
+  { src: "/images/summit-2026/gallery/10-delegate-certificate.jpg", alt: "A delegate receives a certificate of participation" },
+  { src: "/images/summit-2026/gallery/11-african-delegates.jpg", alt: "Group photo of African delegates" },
+  { src: "/images/summit-2026/gallery/12-chinese-delegates.jpg", alt: "Group photo of Chinese delegates and partners" },
+];
+
+export const speakers2026: PastSpeaker[] = [
+  {
+    id: "dr-daniel-deji-ayodele",
+    name: "Dr. Daniel Deji Ayodele",
+    titles: ["President & Executive Director, MEEI Program"],
+    session: "Welcome Address",
+    topic: "From Dependency to Prosperity",
+    image: "/images/summit-2026/speakers/dr-daniel-deji-ayodele.webp",
+  },
+  {
+    id: "lillian-wen",
+    name: "Lillian Wen",
+    titles: ["China Country Representative", "CEO, Sauri Auto & Logistics"],
+    session: "Keynote",
+    topic: "Strengthening China–Africa Business Partnerships",
+    image: "/images/summit-2026/speakers/lillian-wen.webp",
+  },
+  {
+    id: "dr-tope-mark-odigie",
+    name: "Dr. Tope Mark-Odigie",
+    titles: ["CEO, REB360", "Wealth Coach · Author"],
+    session: "Keynote",
+    topic: "Beyond Importation",
+    image: "/images/summit-2026/speakers/dr-tope-mark-odigie.webp",
+  },
+  {
+    id: "lucius-obinna-unegbu",
+    name: "Lucius Obinna Unegbu",
+    titles: ["Co-Founder & COO, Bullring Finance"],
+    session: "High-Level Panel One",
+    topic: "Trade finance for growing importers",
+    image: "/images/summit-2026/speakers/lucius-obinna-unegbu.webp",
+  },
+  {
+    id: "lara-netherlands",
+    name: "Lara Netherlands",
+    titles: ["Head of Africa, Kinpower New Energy", "Founder & CEO, Tilapia Solutions"],
+    session: "High-Level Panel One",
+    topic: "Renewable energy and bridging the information gap",
+    image: "/images/summit-2026/speakers/lara-netherlands.webp",
+  },
+  {
+    id: "guy-marcel",
+    name: "Guy Marcel",
+    titles: ["CEO, Rosalia Plus SARL"],
+    session: "Panel One · Business Presentation",
+    topic: "Lessons from building a business in China",
+    image: "/images/summit-2026/speakers/guy-marcel.webp",
+  },
+  {
+    id: "sylvanus-ngeh",
+    name: "Sylvanus Ngeh",
+    titles: ["Transit & Customs, Douala–Bangui"],
+    session: "Business Presentation",
+    topic: "Moving goods from China to Cameroon and the Central African Republic",
+    image: "/images/summit-2026/speakers/sylvanus-ngeh.webp",
+  },
+  {
+    id: "farel-honvoh",
+    name: "Farel Honvoh",
+    titles: ["Co-organizer, MEEI Program"],
+    session: "Practical AI Session · Panel Moderator",
+    topic: "Practical AI for Business",
+    image: "/images/summit-2026/speakers/farel-honvoh.webp",
+  },
+];
+
+export const testimonials2026: Testimonial[] = [
+  {
+    id: "peter-nkwetesing",
+    quote:
+      "I knew that I was coming to buy my luggage, go and sell in Cameroon and get money. But from this conference… my community must feel the impact.",
+    name: "Peter Zaolefack Nkwetesing",
+    role: "Delegate · Infracom, Cameroon",
+  },
+  {
+    id: "jelius-nkengateh",
+    quote: "I don't think one of us that attend this event will go out empty-handed.",
+    name: "Jelius Nkengateh",
+    role: "Delegate · Cameroon",
+  },
+  {
+    id: "aloysius-nguatem",
+    quote: "She brought us the realities of Africa, not the shining part of China.",
+    name: "Ngoasong Aloysius Nguatem Jr",
+    role: "Delegate · Cameroon",
+    context: "On Dr. Tope Mark-Odigie's keynote",
+  },
+  {
+    id: "fotabong-ajong",
+    quote:
+      "It's not the first time I'm attending the MEEI program, but this one is wonderfully amazing.",
+    name: "Fotabong Ajong",
+    role: "Returning MEEI delegate",
+  },
+  {
+    id: "lara-netherlands",
+    quote: "If any business wants to thrive, adaptability is your key.",
+    name: "Lara Netherlands",
+    role: "Panelist · Head of Africa, Kinpower New Energy",
+  },
+  {
+    id: "lillian-wen",
+    quote: "Just come and make your decision.",
+    name: "Lillian Wen",
+    role: "Keynote speaker · CEO, Sauri Auto & Logistics",
+    context: "Her advice to African entrepreneurs",
+  },
+];
 
 export const navigationItems: NavItem[] = [
   { label: "Home", href: "/" },
@@ -431,37 +750,49 @@ export const faqs: FAQ[] = [
     id: "dates",
     question: "When does the summit take place?",
     answer:
-      "The next China–Africa Business & Investment Summit takes place on 14–18 April 2027 in Guangzhou, China. The full programme will be announced soon — join the waitlist to receive it as soon as it is confirmed.",
+      "From Wednesday 14 to Monday 19 April 2027 in Guangzhou, China: arrival and welcome party on the 14th, the Canton Fair on the 15th, the summit day on the 16th, factory visits on the 17th, the closing ceremony and award night on the 18th, and departure on the 19th.",
   },
   {
     id: "venue",
     question: "Where will the summit take place?",
     answer:
-      "The summit takes place in Guangzhou, China. The venue will be announced soon, and everyone on the waitlist will hear first once it is confirmed.",
+      "At the Vienna International Hotel in Guangzhou, the hotel that hosted the 2026 edition. The welcome party, the summit day and the award night all take place at the hotel.",
+  },
+  {
+    id: "sectors",
+    question: "Which sectors does the summit focus on?",
+    answer:
+      "Five: renewable energy and solar technology; agriculture and agro-processing; manufacturing, industrial machinery and construction materials; beauty, fashion and consumer products; and automotive and electric mobility. You choose your sector when you register, so we can match you with the right Chinese companies.",
   },
   {
     id: "who",
     question: "Who should attend?",
     answer:
-      "The summit is designed for investors, entrepreneurs, manufacturers, exporters and importers, government representatives, trade and investment agencies, business associations, corporate leaders, industrial operators, and professional service providers engaged in Africa–China trade, investment, and industrial partnerships.",
+      "Entrepreneurs, importers, distributors and investors who want to source from, partner with or invest alongside Chinese companies in one of the five focus sectors, and the business associations and organisations that support them.",
+  },
+  {
+    id: "exhibit",
+    question: "Can Chinese companies exhibit?",
+    answer:
+      "Yes. Chinese companies from the five focus sectors can take a booth in the B2B area on the summit day to meet African buyers and partners. Write to info@meeiprogram.org for details.",
   },
   {
     id: "pricing",
-    question: "How much does it cost, and what is included?",
+    question: "How much does it cost, and how do I pay?",
     answer:
-      "Pricing and package details for the April 2027 summit will be announced soon. Join the waitlist and we will email you as soon as they are confirmed.",
+      "The delegate pass costs $1,500 with a double room shared with another delegate, or $2,000 with a single room. Both include 5 nights at the Vienna International Hotel and the full programme. You pay in full before arrival, by card online or by bank transfer.",
   },
   {
     id: "visa",
     question: "Do you help with visas?",
     answer:
-      "Yes. MEEI Program assists delegates with the visa procedure. When you join the waitlist, let us know if you will need visa support so we can plan ahead. For specific enquiries, contact info@meeiprogram.org.",
+      "Yes. MEEI Program sends registered delegates an invitation letter and the supporting documents for their visa application. Delegates then apply for the visa themselves and pay the visa fees.",
   },
   {
     id: "registration",
     question: "How do I register?",
     answer:
-      "Registration for the April 2027 summit is not open yet. Join the waitlist on this website and we will email you as soon as registration opens, along with payment details.",
+      "Registration is open. On the registration page, choose your room and your sector, fill in your details, then pay by card or by bank transfer to confirm your place.",
   },
   {
     id: "contact",
@@ -579,38 +910,20 @@ export const agendaDays: AgendaDay[] = [
   },
 ];
 
-export const pricing = {
-  amount: "$1,100",
-  currency: "USD",
-  note: "per delegate",
-  includes: [
-    "Visa facilitation — we handle your visa procedure",
-    "3 nights' hotel accommodation",
-    "Airport transfers (airport ↔ hotel, both ways)",
-    "Full conference attendance",
-    "Guided factory tour",
-  ],
-  excludes: [
-    "International flight ticket",
-    "Daily expenses and meals outside the programme",
-    "Optional extra activities",
-  ],
-};
-
+// Payment details for the registration flow. Card payments use the per-pass
+// Stripe links in passes2027. The bank accounts are the ones used in 2026; only
+// the US dollar account shows an amount, because the naira and lira amounts
+// for the 2027 prices are not set (delegates ask on WhatsApp).
 export const paymentConfig = {
-  total: "$1,100 USD",
-  // Stripe hosted payment link (card). Charges the full delegate pass.
-  stripeUrl: "https://buy.stripe.com/28EdR8fFD6mdcbm241afS0s",
   // WhatsApp contacts (used for "send proof" and "questions"). Number = digits only.
   whatsapp: [
     { label: "Turkey", number: "905319657443", display: "+90 531 965 7443" },
   ],
-  // Bank accounts. Pay the amount shown for the account you use.
   accounts: [
     {
       id: "usd",
       currency: "US Dollar",
-      amount: "$1,100",
+      showsPassPrice: true,
       accountName: "Daniel Deji Ayodele",
       bank: "Türkiye Finans Katılım Bankası",
       iban: "TR680020600176042925910101",
@@ -619,7 +932,7 @@ export const paymentConfig = {
     {
       id: "ngn",
       currency: "Nigerian Naira",
-      amount: "₦1,380,000",
+      showsPassPrice: false,
       accountName: "Ajoyo Global Touch",
       bank: "Fidelity Bank",
       accountNumber: "5600675013",
@@ -627,7 +940,7 @@ export const paymentConfig = {
     {
       id: "try",
       currency: "Turkish Lira",
-      amount: "₺52,000",
+      showsPassPrice: false,
       accountName: "Daniel Deji Ayodele",
       bank: "Türkiye Finans Katılım Bankası",
       iban: "TR520020600176042925910001",

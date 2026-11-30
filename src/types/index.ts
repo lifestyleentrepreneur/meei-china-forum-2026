@@ -37,6 +37,35 @@ export interface Speaker {
   featured: boolean;
 }
 
+/** Someone who spoke at a past edition (shown as proof, not as a 2027 announcement). */
+export interface PastSpeaker {
+  id: string;
+  name: string;
+  /** Title lines, e.g. ["CEO, REB360", "Wealth Coach · Author"]. */
+  titles: string[];
+  /** What they did on the day, e.g. "Keynote" or "High-Level Panel One". */
+  session: string;
+  /** Short topic line under the name. */
+  topic: string;
+  /** Transparent cut-out portrait. */
+  image: string;
+}
+
+/** A word-for-word quote from a past edition (interview audio or stage). */
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+  /** Optional context, e.g. what the quote was about. */
+  context?: string;
+}
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+}
+
 export interface TicketPackage {
   id: string;
   name: string;
@@ -103,4 +132,37 @@ export interface MediaConfig {
   venueImage: string | null;
   factoryVisitImage: string | null;
   matchmakingImage: string | null;
+}
+
+// ── 2027 edition ────────────────────────────────────────────────────────────
+
+export interface FocusSector {
+  id: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+}
+
+export interface ProgrammeDay2027 {
+  id: string;
+  date: string;
+  weekday: string;
+  title: string;
+  description: string;
+  flagship?: boolean;
+}
+
+export type PassId2027 = "double" | "single";
+
+export interface Pass2027 {
+  id: PassId2027;
+  name: string;
+  /** Price in US dollars, as a number (Airtable "Pass Price"). */
+  price: number;
+  priceDisplay: string;
+  roomNote: string;
+  /** Option name in the Airtable "Room Type" field. */
+  airtableRoom: string;
+  /** Stripe payment link (MANDE account). */
+  stripeUrl: string;
 }

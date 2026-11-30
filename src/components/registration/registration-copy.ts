@@ -262,7 +262,7 @@ const fr: RegistrationCopy = {
   waitlistConfirmed: {
     title: "Vous êtes sur la liste d'attente",
     body: (firstName: string) =>
-      `Merci${firstName ? `, ${firstName}` : ""}. Vous êtes inscrit(e) sur la liste d'attente du Sommet d'affaires et d'investissement Chine–Afrique 2027, du 14 au 18 avril 2027. Vous n'avez rien à payer pour le moment — nous vous écrirons par e-mail dès l'ouverture des inscriptions.`,
+      `Merci${firstName ? `, ${firstName}` : ""}. Vous êtes inscrit(e) sur la liste d'attente du Sommet d'affaires et d'investissement Chine–Afrique 2027, du 14 au 19 avril 2027. Vous n'avez rien à payer pour le moment — nous vous écrirons par e-mail dès l'ouverture des inscriptions.`,
     whatsappPrompt: "Des questions ? Contactez-nous sur WhatsApp :",
     whatsappMessage: (name: string) =>
       `Bonjour MEEI Program, je suis ${name || "un(e) délégué(e)"}. Je viens de rejoindre la liste d'attente du Sommet d'affaires et d'investissement Chine–Afrique (avril 2027).`,
@@ -294,12 +294,12 @@ const fr: RegistrationCopy = {
   waitlistPage: {
     metaTitle: "Liste d'attente | Sommet d'affaires et d'investissement Chine–Afrique 2027 | MEEI Program",
     metaDescription:
-      "Rejoignez la liste d'attente du Sommet d'affaires et d'investissement Chine–Afrique 2027, du 14 au 18 avril 2027, à Guangzhou, en Chine. Soyez parmi les premiers informés de l'ouverture des inscriptions.",
+      "Rejoignez la liste d'attente du Sommet d'affaires et d'investissement Chine–Afrique 2027, du 14 au 19 avril 2027, à Guangzhou, en Chine. Soyez parmi les premiers informés de l'ouverture des inscriptions.",
     eyebrow: "MEEI Program · Édition d'avril 2027",
     heading: "Rejoindre la liste d'attente",
     eventName: "Sommet d'affaires et d'investissement Chine–Afrique 2027",
-    dates: "14–18 avril 2027",
-    venue: "Lieu à confirmer",
+    dates: "14–19 avril 2027",
+    venue: "Vienna International Hotel",
     city: "Guangzhou, Chine",
     formHeading: "Formulaire de liste d'attente",
     benefitsTitle: "Pourquoi rejoindre la liste d'attente",
@@ -408,7 +408,7 @@ const zh: RegistrationCopy = {
   waitlistConfirmed: {
     title: "您已加入候补名单",
     body: () =>
-      "感谢您的关注！您已加入2027中非商业与投资峰会（2027年4月14日至18日）的候补名单。现在无需付款，报名通道开放后我们将第一时间通过电子邮件通知您。",
+      "感谢您的关注！您已加入2027中非商业与投资峰会（2027年4月14日至19日）的候补名单。现在无需付款，报名通道开放后我们将第一时间通过电子邮件通知您。",
     whatsappPrompt: "有疑问？请通过 WhatsApp 联系我们：",
     whatsappMessage: (name: string) =>
       `您好，MEEI Program，我是${name || "一名参会代表"}。我刚刚加入了中非商业与投资峰会（2027年4月）的候补名单。`,
@@ -439,12 +439,12 @@ const zh: RegistrationCopy = {
   waitlistPage: {
     metaTitle: "加入候补名单 | 2027中非商业与投资峰会 | MEEI Program",
     metaDescription:
-      "加入2027中非商业与投资峰会候补名单。峰会将于2027年4月14日至18日在中国广州举行，报名开放后您将第一时间收到通知。",
+      "加入2027中非商业与投资峰会候补名单。峰会将于2027年4月14日至19日在中国广州举行，报名开放后您将第一时间收到通知。",
     eyebrow: "MEEI Program · 2027年4月峰会",
     heading: "加入候补名单",
     eventName: "2027中非商业与投资峰会",
-    dates: "2027年4月14日至18日",
-    venue: "会场待定",
+    dates: "2027年4月14日至19日",
+    venue: "维也纳国际酒店",
     city: "中国广州",
     formHeading: "候补名单登记表",
     benefitsTitle: "为什么加入候补名单",

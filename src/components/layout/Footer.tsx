@@ -1,11 +1,5 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { siteConfig, contactDetails, nextSummit } from "@/data/site-content";
 
 /* ── Data ─────────────────────────────────────────────────── */
@@ -52,68 +46,6 @@ const socialLinks = [
     ),
   },
 ];
-
-/* ── Newsletter form (interactive) ───────────────────────── */
-
-function NewsletterForm() {
-  const [email, setEmail] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || isSubmitting) return;
-    setIsSubmitting(true);
-    // Simulate async, wire to real endpoint when ready
-    await new Promise((r) => setTimeout(r, 1000));
-    setStatus("success");
-    setIsSubmitting(false);
-    setEmail("");
-    setTimeout(() => setStatus("idle"), 4000);
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="w-full">
-      <div className="relative flex">
-        <Input
-          type="email"
-          placeholder="Your email address"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          disabled={isSubmitting || status !== "idle"}
-          required
-          aria-label="Email for newsletter"
-          className="rounded-r-none border-r-0"
-        />
-        <Button
-          type="submit"
-          size="default"
-          disabled={isSubmitting || status !== "idle"}
-          className="shrink-0 rounded-l-none px-4"
-          aria-label="Subscribe"
-        >
-          {isSubmitting ? (
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-          ) : (
-            <ArrowRight className="h-4 w-4" />
-          )}
-        </Button>
-      </div>
-      {status !== "idle" && (
-        <p
-          className={cn(
-            "mt-2 text-xs font-medium",
-            status === "success" ? "text-[#47c34f]" : "text-red-400"
-          )}
-        >
-          {status === "success"
-            ? "Subscribed! We'll keep you updated."
-            : "Something went wrong. Please try again."}
-        </p>
-      )}
-    </form>
-  );
-}
 
 /* ── Footer ──────────────────────────────────────────────── */
 
@@ -202,13 +134,19 @@ export default function Footer() {
           {/* ── Column 2: Newsletter ── */}
           <div>
             <h3 className="mb-2 font-heading text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4F4EF]">
-              Stay Informed
+              Registration Is Open
             </h3>
             <p className="mb-5 text-sm leading-relaxed text-[#9DA89F]">
-              Get summit updates, speaker announcements, and registration reminders
-              delivered to your inbox.
+              {nextSummit.dates} in Guangzhou. Choose your room and your sector,
+              then pay online before arrival.
             </p>
-            <NewsletterForm />
+            <Link
+              href="/register"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#2ca640] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#47c34f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#47c34f]"
+            >
+              Register for 2027
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
 
             {/* Event details card */}
             <div
