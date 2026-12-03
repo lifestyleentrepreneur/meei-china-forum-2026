@@ -37,7 +37,7 @@ const photos = ["10-delegate-certificate.jpg", "06-full-room-panel.jpg", "11-afr
 
 const faqs = [
   { q: "Is it really free?", a: "Yes. The masterclass is free. You only need to register so we can send you the joining link." },
-  { q: "Where does it happen?", a: `Online, on ${masterclass.platform}. We send the joining link by email and WhatsApp after you register, and again before the session.` },
+  { q: "Where does it happen?", a: `Online, on ${masterclass.platform}. We send you the joining link by email and WhatsApp before the session.` },
   { q: "What time is it in my country?", a: `It starts ${sessionLine}: 18:00 in Accra, 20:00 in Johannesburg and Juba, 21:00 in Nairobi and Dar es Salaam. The page shows your own time above.` },
   { q: "I have never bought from China. Is it for me?", a: "Yes. We start from the beginning. Repeat buyers are welcome too: bring your questions." },
   { q: "Do I have to sign up for the summit?", a: "No. The masterclass is free and stands on its own. At the end we present the April 2027 trip for those who want to come with us." },
