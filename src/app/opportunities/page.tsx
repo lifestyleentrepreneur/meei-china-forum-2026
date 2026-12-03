@@ -124,8 +124,8 @@ export default function OpportunitiesPage() {
                 </h2>
                 <p className="font-body text-sm leading-relaxed" style={{ color: "#9DA89F" }}>
                   Registration is open for the China–Africa Business &amp;
-                  Investment Summit, {nextSummit.dates}, Guangzhou: $1,500 with
-                  a double room, $2,000 with a single room.
+                  Investment Summit, {nextSummit.dates}, Guangzhou, for international
+                  delegates and for people already living in China.
                 </p>
               </div>
               <Link

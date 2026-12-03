@@ -1,13 +1,27 @@
 import { NextResponse } from "next/server";
-import { passes2027, chinaPass2027, focusSectors2027 } from "@/data/site-content";
+import { passes2027, chinaPass2027, focusSectors2027, delegateTypes2027 } from "@/data/site-content";
+import type { Pass2027 } from "@/types";
 
 const AIRTABLE_API = "https://api.airtable.com/v0";
-// 2027 paid registrations (Delegate Pass and In-China Pass) have their own
-// table, so the 2026 table is left as it was. The 2026 in-China form
+// 2027 registrations (international and local delegates) have their own
+// table, so the 2026 table is left as it was. Since 4 December 2026 the site
+// shows no price and takes no payment: each record gets a Delegate Type tag and
+// its own prefilled Stripe links ("Payment Links"), which the team pastes into
+// the price email so every card payment matches its registration. The 2026 in-China form
 // (/register/in-china, no payment) still writes to the 2026 table.
 const REGISTRATIONS_2027_TABLE =
   process.env.AIRTABLE_REGISTRATIONS_2027_TABLE || "Registrations-AfricaChinaSummit-2027";
 const SECTOR_OPTIONS = [...focusSectors2027.map((s) => s.title), "Other"];
+
+/** Stripe links carrying the registrant's email and record id, one per line. */
+function paymentLinks(passes: Pass2027[], email: string, recordId: string): string {
+  return passes
+    .map((p) => {
+      const q = new URLSearchParams({ prefilled_email: email, client_reference_id: recordId });
+      return `${p.name}, ${p.priceDisplay}: ${p.stripeUrl}?${q.toString()}`;
+    })
+    .join("\n");
+}
 
 type RegistrationBody = {
   firstName?: string;
@@ -21,6 +35,7 @@ type RegistrationBody = {
   industry?: string;
   preferredPass?: string;
   room?: string;
+  delegateType?: string;
   sectors?: string[];
   roommate?: string;
   b2bInterest?: string;
@@ -65,18 +80,20 @@ export async function POST(req: Request) {
   // Next-edition waitlist (April 2027): its own table. The waitlist form skips
   // dietary and notes, and the table has no pass or payment columns.
   const waitlist = data.registrationType === "waitlist";
-  // People already living in China: the $200 In-China Pass (/register/china).
-  const chinaPass = data.registrationType === "china-pass";
-  // Paid 2027 registration: the /register page or the In-China Pass.
+  // 2027 registration on /register: international or local delegate. The old
+  // "china-pass" type (forms loaded before 4 December 2026) counts as local.
   const delegate2027 = !inChina && !waitlist;
+  const delegateType = delegateTypes2027.find(
+    (d) => d.id === (data.registrationType === "china-pass" ? "local" : data.delegateType)
+  );
+  const local = delegateType?.id === "local";
 
-  const pass = chinaPass ? chinaPass2027 : passes2027.find((p) => p.id === data.room);
   const sectors = Array.isArray(data.sectors)
     ? data.sectors.filter((s) => SECTOR_OPTIONS.includes(s))
     : [];
-  if (delegate2027 && (!pass || sectors.length === 0)) {
+  if (delegate2027 && (!delegateType || sectors.length === 0)) {
     return NextResponse.json(
-      { error: "Please choose your room and at least one sector." },
+      { error: "Please tell us where you travel from and choose at least one sector." },
       { status: 400 }
     );
   }
@@ -99,18 +116,19 @@ export async function POST(req: Request) {
     Company: data.company ?? "",
     "Job Title": data.jobTitle ?? "",
     "B2B Interest": data.b2bInterest ?? "",
-    "Needs Visa Support": inChina || chinaPass ? "No (already in China)" : data.visaInfo ?? "",
+    "Needs Visa Support": inChina || local ? "No (already in China)" : data.visaInfo ?? "",
     Consent: !!data.consent,
   };
 
   let fields: Record<string, unknown>;
-  if (delegate2027 && pass) {
+  if (delegate2027 && delegateType) {
     fields = {
       ...common,
-      "Room Type": pass.airtableRoom,
-      "Pass Price": pass.price,
+      "Delegate Type": delegateType.airtable,
+      // Local delegates have one pass; international delegates choose their
+      // room when they pay, so room and price stay empty until then.
+      ...(local ? { "Room Type": chinaPass2027.airtableRoom, "Pass Price": chinaPass2027.price } : {}),
       Sectors: sectors,
-      Roommate: pass.id === "double" ? (data.roommate ?? "").trim() : "",
       "Dietary Requirements": data.dietary ?? "",
       Notes: data.notes ?? "",
       "Payment Status": "Pending",
@@ -152,7 +170,22 @@ export async function POST(req: Request) {
     }
 
     const record = (await res.json()) as { id: string };
-    // Return the record id so the payment step can attach proof to it later.
+
+    // The payment links need the record id, so they are added in a second call.
+    // If it fails the registration is still saved; the team can build the links.
+    if (delegate2027 && delegateType) {
+      const links = paymentLinks(local ? [chinaPass2027] : passes2027, data.email.trim(), record.id);
+      const patch = await fetch(
+        `${AIRTABLE_API}/${baseId}/${encodeURIComponent(table)}/${record.id}`,
+        {
+          method: "PATCH",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: { "Payment Links": links } }),
+        }
+      ).catch(() => null);
+      if (!patch?.ok) console.error("Airtable payment links error:", patch?.status, await patch?.text());
+    }
+
     return NextResponse.json({ ok: true, id: record.id });
   } catch (err) {
     console.error("Registration submit failed:", err);

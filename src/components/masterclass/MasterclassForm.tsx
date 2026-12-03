@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertCircle, CalendarPlus, CheckCircle2, Download, Loader2, Video, ArrowRight } from "lucide-react";
+import { AlertCircle, CalendarPlus, CheckCircle2, Download, Loader2, Video, ArrowRight, ArrowLeft } from "lucide-react";
 import { countries, focusSectors2027, contactDetails } from "@/data/site-content";
 import { masterclass, masterclassEnd, formatSession } from "@/data/masterclass";
 import { useLocalSessionTime } from "@/components/masterclass/SessionClock";
@@ -33,11 +33,17 @@ const empty: Form = {
 
 type Errors = Partial<Record<keyof Form, string>>;
 
-function validate(f: Form): Errors {
+// Two steps: contact details first, then a few questions about the buyer.
+function validateStep1(f: Form): Errors {
   const e: Errors = {};
   if (!f.fullName.trim()) e.fullName = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Please enter a valid email.";
   if (f.whatsapp.replace(/\D/g, "").length < 7) e.whatsapp = "Please enter your WhatsApp number with the country code.";
+  return e;
+}
+
+function validate(f: Form): Errors {
+  const e: Errors = validateStep1(f);
   if (!f.country) e.country = "Please choose your country.";
   if (!f.buyerType) e.buyerType = "Please choose one.";
   if (!f.consent) e.consent = "Please accept so we can send you the joining link.";
@@ -87,7 +93,21 @@ export default function MasterclassForm() {
   const [form, setForm] = useState<Form>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [step, setStep] = useState<1 | 2>(1);
   const local = useLocalSessionTime();
+
+  const next = () => {
+    const errs = validateStep1(form);
+    setErrors(errs);
+    const first = Object.keys(errs)[0];
+    if (first) {
+      document.getElementById(`mc-${first}`)?.focus();
+      return;
+    }
+    setStep(2);
+    // Move focus to the first question of step 2 once it renders.
+    requestAnimationFrame(() => document.getElementById("mc-country")?.focus());
+  };
 
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value;
@@ -97,11 +117,16 @@ export default function MasterclassForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (step === 1) {
+      next();
+      return;
+    }
     const errs = validate(form);
     setErrors(errs);
-    const first = Object.keys(errs)[0];
+    const first = Object.keys(errs)[0] as keyof Form | undefined;
     if (first) {
-      document.getElementById(`mc-${first}`)?.focus();
+      if (first in validateStep1(form)) setStep(1);
+      requestAnimationFrame(() => document.getElementById(`mc-${first}`)?.focus());
       return;
     }
     setStatus("submitting");
@@ -211,6 +236,17 @@ export default function MasterclassForm() {
 
   return (
     <form onSubmit={submit} noValidate aria-label="Register for the free masterclass" className="space-y-4">
+      {/* Step indicator */}
+      <div className="flex items-center gap-3" aria-live="polite">
+        <div className="flex flex-1 gap-1.5" aria-hidden="true">
+          <span className="h-1 flex-1 rounded-full bg-[var(--gold)]" />
+          <span className={`h-1 flex-1 rounded-full ${step === 2 ? "bg-[var(--gold)]" : "bg-white/15"}`} />
+        </div>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+          Step {step} of 2
+        </span>
+      </div>
+
       {status === "error" && (
         <div className="rounded-sm border border-[var(--gold)] bg-[var(--gold)]/10 p-3 text-sm text-[var(--text-secondary)]" role="alert">
           We couldn&apos;t save your registration. Please try again, or write to{" "}
@@ -229,87 +265,111 @@ export default function MasterclassForm() {
         </label>
       </div>
 
-      <div>
-        <label htmlFor="mc-fullName" className={label}>Full name *</label>
-        <input id="mc-fullName" className={input} autoComplete="name" value={form.fullName} onChange={set("fullName")} aria-invalid={!!errors.fullName} />
-        {err("fullName")}
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="mc-email" className={label}>Email *</label>
-          <input id="mc-email" type="email" className={input} autoComplete="email" value={form.email} onChange={set("email")} aria-invalid={!!errors.email} />
-          {err("email")}
-        </div>
-        <div>
-          <label htmlFor="mc-whatsapp" className={label}>WhatsApp number *</label>
-          <input id="mc-whatsapp" type="tel" className={input} autoComplete="tel" placeholder="+234 …" value={form.whatsapp} onChange={set("whatsapp")} aria-invalid={!!errors.whatsapp} />
-          {err("whatsapp")}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="mc-country" className={label}>Country *</label>
-        <select id="mc-country" className={input} autoComplete="country-name" value={form.country} onChange={set("country")} aria-invalid={!!errors.country}>
-          <option value="">Choose your country</option>
-          {countries.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
-        {err("country")}
-      </div>
-      <fieldset>
-        <legend className={label}>Have you bought from China before? *</legend>
-        <div className="mt-2 grid gap-2">
-          {masterclass.buyerTypes.map((b, i) => (
-            <label key={b} className="flex cursor-pointer items-center gap-2.5 rounded-sm border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-2 text-sm text-[var(--text-secondary)] hover:border-[var(--green-primary)]">
-              <input
-                id={i === 0 ? "mc-buyerType" : undefined}
-                type="radio"
-                name="buyerType"
-                value={b}
-                checked={form.buyerType === b}
-                onChange={set("buyerType")}
-                className="accent-[var(--green-bright)]"
-              />
-              {b}
+      {step === 1 ? (
+        <>
+          <div>
+            <label htmlFor="mc-fullName" className={label}>Full name</label>
+            <input id="mc-fullName" className={input} autoComplete="name" value={form.fullName} onChange={set("fullName")} aria-invalid={!!errors.fullName} />
+            {err("fullName")}
+          </div>
+          <div>
+            <label htmlFor="mc-email" className={label}>Email</label>
+            <input id="mc-email" type="email" className={input} autoComplete="email" value={form.email} onChange={set("email")} aria-invalid={!!errors.email} />
+            {err("email")}
+          </div>
+          <div>
+            <label htmlFor="mc-whatsapp" className={label}>WhatsApp number</label>
+            <input id="mc-whatsapp" type="tel" className={input} autoComplete="tel" placeholder="+234 …" value={form.whatsapp} onChange={set("whatsapp")} aria-invalid={!!errors.whatsapp} />
+            {err("whatsapp")}
+          </div>
+          <button
+            type="submit"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[var(--red-primary)] px-6 py-4 font-heading text-base font-semibold uppercase tracking-widest text-white transition-all hover:bg-[var(--red-hover)] active:scale-[0.99]"
+          >
+            Save my free seat
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </>
+      ) : (
+        <>
+          <div>
+            <label htmlFor="mc-country" className={label}>Your country</label>
+            <select id="mc-country" className={input} autoComplete="country-name" value={form.country} onChange={set("country")} aria-invalid={!!errors.country}>
+              <option value="">Choose your country</option>
+              {countries.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+            {err("country")}
+          </div>
+          <fieldset>
+            <legend className={label}>Have you bought from China before?</legend>
+            <div className="mt-1.5 grid gap-1.5">
+              {masterclass.buyerTypes.map((b, i) => (
+                <label
+                  key={b}
+                  className={`flex cursor-pointer items-center gap-2.5 rounded-sm border px-3 py-2 text-sm transition-colors ${
+                    form.buyerType === b
+                      ? "border-[var(--green-bright)] bg-[var(--green-dark)]/25 text-[var(--text-primary)]"
+                      : "border-[var(--border)] bg-[var(--background-elevated)] text-[var(--text-secondary)] hover:border-[var(--green-primary)]"
+                  }`}
+                >
+                  <input
+                    id={i === 0 ? "mc-buyerType" : undefined}
+                    type="radio"
+                    name="buyerType"
+                    value={b}
+                    checked={form.buyerType === b}
+                    onChange={set("buyerType")}
+                    className="accent-[var(--green-bright)]"
+                  />
+                  {b}
+                </label>
+              ))}
+            </div>
+            {err("buyerType")}
+          </fieldset>
+          <div>
+            <label htmlFor="mc-sector" className={label}>What do you want to buy? <span className="font-normal text-[var(--text-secondary)]">(optional)</span></label>
+            <select id="mc-sector" className={input} value={form.sector} onChange={set("sector")}>
+              <option value="">Choose a sector</option>
+              {focusSectors2027.map((s) => (
+                <option key={s.title} value={s.title}>{s.title}</option>
+              ))}
+              <option value="Other">Something else</option>
+            </select>
+          </div>
+          <div>
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <input id="mc-consent" type="checkbox" checked={form.consent} onChange={set("consent")} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--green-bright)]" />
+              <span>
+                Send me emails and WhatsApp messages from MEEI Program about this masterclass and the summit. I can
+                unsubscribe at any time.{" "}
+                <Link href="/privacy" className="text-[var(--green-bright)] hover:underline">Privacy</Link>
+              </span>
             </label>
-          ))}
-        </div>
-        {err("buyerType")}
-      </fieldset>
-      <div>
-        <label htmlFor="mc-sector" className={label}>What do you want to buy? <span className="font-normal text-[var(--text-secondary)]">(optional)</span></label>
-        <select id="mc-sector" className={input} value={form.sector} onChange={set("sector")}>
-          <option value="">Choose a sector</option>
-          {focusSectors2027.map((s) => (
-            <option key={s.title} value={s.title}>{s.title}</option>
-          ))}
-          <option value="Other">Something else</option>
-        </select>
-      </div>
-      <div>
-        <label htmlFor="mc-question" className={label}>Your question for Dr. Daniel and Farel <span className="font-normal text-[var(--text-secondary)]">(optional)</span></label>
-        <textarea id="mc-question" rows={2} className={`${input} resize-none`} value={form.question} onChange={set("question")} />
-      </div>
-      <div>
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-          <input id="mc-consent" type="checkbox" checked={form.consent} onChange={set("consent")} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--green-bright)]" />
-          <span>
-            I agree to receive emails and WhatsApp messages from MEEI Program about this masterclass and the
-            China–Africa Business &amp; Investment Summit. I can unsubscribe at any time.{" "}
-            <Link href="/privacy" className="text-[var(--green-bright)] hover:underline">Privacy policy</Link>
-          </span>
-        </label>
-        {err("consent")}
-      </div>
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[var(--red-primary)] px-6 py-4 font-heading text-base font-semibold uppercase tracking-widest text-white transition-all hover:bg-[var(--red-hover)] active:scale-[0.99] disabled:opacity-60"
-      >
-        {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        {status === "submitting" ? "Saving your seat…" : "Save my free seat"}
-      </button>
-      <p className="text-center text-[11px] text-[var(--text-secondary)]">Free. Takes 30 seconds. The joining link comes by email and WhatsApp.</p>
+            {err("consent")}
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="inline-flex items-center justify-center rounded-sm border border-[var(--border)] px-4 text-[var(--text-secondary)] transition-colors hover:border-[var(--green-bright)] hover:text-[var(--text-primary)]"
+              aria-label="Back to step 1"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-[var(--red-primary)] px-6 py-4 font-heading text-base font-semibold uppercase tracking-widest text-white transition-all hover:bg-[var(--red-hover)] active:scale-[0.99] disabled:opacity-60"
+            >
+              {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              {status === "submitting" ? "Saving your seat…" : "Confirm my seat"}
+            </button>
+          </div>
+        </>
+      )}
     </form>
   );
 }

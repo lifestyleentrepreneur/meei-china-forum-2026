@@ -24,39 +24,28 @@ export const masterclass = {
     {
       name: "Dr. Daniel Deji Ayodele",
       role: "President & Executive Director, MEEI Program",
-      bio: "Dr. Daniel leads MEEI Program and organises the China–Africa Business & Investment Summit in Guangzhou, where he gave the welcome address in October 2026.",
+      bio: "Leads MEEI Program and the China–Africa Business & Investment Summit in Guangzhou.",
       image: "/images/summit-2026/speakers/dr-daniel-deji-ayodele.webp",
     },
     {
       name: "Farel Honvoh",
       role: "Co-organiser, MEEI Program",
-      bio: "Farel co-organises the summit with Dr. Daniel. At the 2026 edition he led the Practical AI for Business session and moderated a panel.",
+      bio: "Co-organises the summit. Led the Practical AI for Business session in 2026.",
       image: "/images/summit-2026/speakers/farel-honvoh.webp",
     },
   ],
+  // The four steps on the page, shown as a journey. Keep each line short.
   topics: [
-    {
-      title: "The process",
-      body: "How buying from China works from start to finish, from finding the right suppliers to getting your goods home.",
-    },
-    {
-      title: "What it takes to come to China",
-      body: "Visa, budget, timing and preparation: what to sort out before you book your flight.",
-    },
-    {
-      title: "What to expect when you arrive",
-      body: "Markets, factories, language, payments and getting around Guangzhou, so nothing catches you off guard.",
-    },
-    {
-      title: "How to get the best out of China",
-      body: "How to negotiate, build trust with suppliers and come home with the right deals.",
-    },
+    { icon: "process", title: "The process", body: "From finding suppliers to getting your goods home" },
+    { icon: "prepare", title: "What it takes", body: "Visa, budget and timing, before you book" },
+    { icon: "arrive", title: "When you land", body: "Markets, factories, payments, getting around" },
+    { icon: "deal", title: "The best of China", body: "Negotiate, build trust, buy right" },
   ],
   audience: [
-    "First-time buyers who want to source from China without getting lost",
-    "Repeat buyers who want better suppliers, better prices and a better-organised trip",
-    "Business owners in solar, agriculture, machinery and construction materials, beauty and fashion, or automotive",
-    "Anyone thinking about joining the China–Africa Business & Investment Summit in April 2027",
+    "First-time buyers",
+    "Repeat buyers who want better suppliers and prices",
+    "Business owners in solar, agriculture, machinery, beauty, fashion or auto",
+    "Anyone planning the April 2027 trip to Guangzhou",
   ],
   buyerTypes: [
     "First-time buyer",

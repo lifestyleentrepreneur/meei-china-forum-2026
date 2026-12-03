@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Quote, ArrowUp, CalendarDays, MapPin, Factory, Handshake, Store } from "lucide-react";
+import { Check, Quote, ArrowUp, CalendarDays, Factory, Handshake, Store, Route, Plane, MapPinned, Trophy, MessageCircleQuestion } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import SessionClock from "@/components/masterclass/SessionClock";
 import MasterclassForm from "@/components/masterclass/MasterclassForm";
 import { masterclass, formatSession } from "@/data/masterclass";
 import { siteConfig, nextSummit, testimonials2026, gallery2026, contactDetails } from "@/data/site-content";
 
 // Free masterclass sign-up page, on the Solutions IA masterclass pattern: one
-// job (save a seat), no menu, the form on the first screen, then what you'll
-// learn, who it's for, the hosts, proof from 2026 and the summit. Session facts
-// live in src/data/masterclass.ts.
+// job (save a seat), no menu, the form on the first screen, then the four steps,
+// who it's for, the hosts, proof from 2026 and the summit. Kept short on
+// purpose (Farel, 4 December 2026). Session facts live in src/data/masterclass.ts.
 
 const sessionLine = `${formatSession(new Date(masterclass.start), masterclass.timeZone)} (${masterclass.timeZoneLabel})`;
 
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const quoteIds = ["jelius-nkengateh", "peter-nkwetesing", "lillian-wen"];
+const quoteIds = ["jelius-nkengateh", "peter-nkwetesing", "fotabong-ajong"];
 const quotes = quoteIds
   .map((id) => testimonials2026.find((t) => t.id === id))
   .filter((t): t is (typeof testimonials2026)[number] => Boolean(t));
@@ -35,14 +36,23 @@ const photos = ["10-delegate-certificate.jpg", "06-full-room-panel.jpg", "11-afr
   .map((f) => gallery2026.find((g) => g.src.endsWith(f)))
   .filter((g): g is (typeof gallery2026)[number] => Boolean(g));
 
+const TOPIC_ICONS: Record<string, LucideIcon> = {
+  process: Route,
+  prepare: Plane,
+  arrive: MapPinned,
+  deal: Trophy,
+};
+
 const faqs = [
-  { q: "Is it really free?", a: "Yes. The masterclass is free. You only need to register so we can send you the joining link." },
-  { q: "Where does it happen?", a: `Online, on ${masterclass.platform}. We send you the joining link by email and WhatsApp before the session.` },
-  { q: "What time is it in my country?", a: `It starts ${sessionLine}: 18:00 in Accra, 20:00 in Johannesburg and Juba, 21:00 in Nairobi and Dar es Salaam. The page shows your own time above.` },
-  { q: "I have never bought from China. Is it for me?", a: "Yes. We start from the beginning. Repeat buyers are welcome too: bring your questions." },
-  { q: "Do I have to sign up for the summit?", a: "No. The masterclass is free and stands on its own. At the end we present the April 2027 trip for those who want to come with us." },
+  { q: "Is it really free?", a: "Yes. Register so we can send you the joining link." },
+  { q: "Where does it happen?", a: `Online, on ${masterclass.platform}. The joining link comes by email and WhatsApp before the session.` },
+  { q: "What time is it in my country?", a: `${sessionLine}: 18:00 in Accra, 20:00 in Johannesburg and Juba, 21:00 in Nairobi and Dar es Salaam.` },
+  { q: "I have never bought from China. Is it for me?", a: "Yes. We start from the beginning. Repeat buyers are welcome too." },
   { q: "Which language?", a: `${masterclass.language}.` },
 ];
+
+const eyebrow = "font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--green-bright)]";
+const h2 = "mt-2 font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl";
 
 function CtaButton({ children = "Save my free seat" }: { children?: React.ReactNode }) {
   return (
@@ -60,7 +70,7 @@ export default function MasterclassPage() {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
       <main id="main-content">
-        {/* ── Hero: promise, session, form ── */}
+        {/* ── Hero: pill, headline, session, form ── */}
         <section className="relative overflow-hidden" aria-label="Free masterclass">
           <Image
             src="/images/hero-guangzhou-skyline.jpg"
@@ -74,84 +84,83 @@ export default function MasterclassPage() {
           <div
             className="absolute inset-0"
             aria-hidden="true"
-            style={{ background: "linear-gradient(to bottom, rgba(2,10,6,0.78) 0%, rgba(2,10,6,0.7) 60%, #050806 100%)" }}
+            style={{ background: "linear-gradient(to bottom, rgba(2,10,6,0.8) 0%, rgba(2,10,6,0.72) 60%, #050806 100%)" }}
           />
-          <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-10">
-            <div className="lg:col-span-7">
-              <Link href="/" className="inline-flex items-center gap-2" aria-label="MEEI Program, China–Africa Summit homepage">
-                <Image src="/brand/logo.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" />
-                <span className="font-heading text-sm font-semibold uppercase tracking-wider">{siteConfig.organizer}</span>
-              </Link>
+          <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-8 text-center sm:px-6 lg:pb-20 lg:pt-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/60 bg-[var(--gold)]/15 px-4 py-1.5 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-[var(--gold)]">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--red-hover)] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--red-hover)]" />
+              </span>
+              Free live masterclass
+            </span>
 
-              <p className="mt-10 font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--green-bright)]">
-                Free live masterclass
-              </p>
-              <h1 className="mt-3 font-heading text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                Buying from China?{" "}
-                <span className="text-[var(--gold)]">Learn how to do it right</span> before you travel
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-                For first-time and repeat buyers. Dr. Daniel Deji Ayodele and Farel Honvoh walk you through the
-                process, what it takes to come to China, what to expect when you land, and how to get the best
-                out of your trip. Bring your questions.
-              </p>
+            <h1 className="mt-5 font-heading text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Buy from China <span className="text-[var(--gold)]">the right way</span>
+            </h1>
 
-              <div className="mt-7 max-w-xl">
-                <SessionClock />
-              </div>
-
-              <div className="mt-7 flex items-center gap-4">
-                <div className="flex shrink-0 -space-x-3">
-                  {masterclass.hosts.map((h) => (
-                    <Image
-                      key={h.name}
-                      src={h.image}
-                      alt={h.name}
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 rounded-full border-2 border-[var(--gold)] bg-[var(--surface)] object-cover object-top"
-                    />
-                  ))}
+            <div className="mt-6 grid w-full max-w-4xl items-start gap-5 text-left lg:grid-cols-2">
+              <div className="flex flex-col gap-4">
+                <SessionClock center />
+                <div className="flex items-center justify-center gap-3">
+                  <div className="flex shrink-0 -space-x-3">
+                    {masterclass.hosts.map((h) => (
+                      <Image
+                        key={h.name}
+                        src={h.image}
+                        alt={h.name}
+                        width={44}
+                        height={44}
+                        className="h-11 w-11 rounded-full border-2 border-[var(--gold)] bg-[var(--surface)] object-cover object-top"
+                      />
+                    ))}
+                  </div>
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    With <span className="text-[var(--text-primary)]">Dr. Daniel</span> and{" "}
+                    <span className="text-[var(--text-primary)]">Farel</span>
+                  </p>
                 </div>
-                <p className="text-sm text-[var(--text-secondary)]">
-                  Hosted by <span className="text-[var(--text-primary)]">Dr. Daniel Deji Ayodele</span> and{" "}
-                  <span className="text-[var(--text-primary)]">Farel Honvoh</span>, MEEI Program
-                </p>
               </div>
-            </div>
 
-            <div id="register" className="scroll-mt-6 lg:col-span-5">
-              <div className="rounded-sm border border-[var(--gold)]/40 bg-[var(--surface)]/95 p-5 shadow-2xl backdrop-blur sm:p-7">
-                <p className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
-                  Free · {masterclass.platform}
-                </p>
-                <h2 className="mb-5 mt-1 font-heading text-2xl font-bold uppercase tracking-wide">Save your free seat</h2>
+              <div id="register" className="scroll-mt-6 rounded-sm border border-[var(--gold)]/40 bg-[var(--surface)]/95 p-5 shadow-2xl backdrop-blur sm:p-6">
                 <MasterclassForm />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── What you'll learn ── */}
+        {/* ── What it takes: the four steps as a journey ── */}
         <section className="border-t border-[var(--border)] py-16 lg:py-20" aria-labelledby="learn-heading">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--green-bright)]">What we&apos;ll cover</p>
-            <h2 id="learn-heading" className="mt-2 max-w-3xl font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+          <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+            <p className={eyebrow}>What it takes</p>
+            <h2 id="learn-heading" className={`${h2} mx-auto max-w-3xl`}>
               Everything you need before your buying trip to China
             </h2>
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2">
-              {masterclass.topics.map((t, i) => (
-                <li key={t.title} className="flex gap-4 rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
-                  <span className="font-heading text-4xl font-bold leading-none text-[var(--gold)]">{i + 1}</span>
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold uppercase tracking-wide">{t.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">{t.body}</p>
-                  </div>
-                </li>
-              ))}
+            <ol className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+              {/* The line that joins the steps on large screens */}
+              <span
+                className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-gradient-to-r from-[var(--gold)]/20 via-[var(--gold)] to-[var(--gold)]/20 lg:block"
+                aria-hidden="true"
+              />
+              {masterclass.topics.map((t, i) => {
+                const Icon = TOPIC_ICONS[t.icon] ?? Route;
+                return (
+                  <li key={t.title} className="relative flex flex-col items-center">
+                    <span className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-[var(--gold)] bg-[var(--background)]">
+                      <Icon className="h-7 w-7 text-[var(--gold)]" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--green-primary)] font-heading text-xs font-bold text-white">
+                        {i + 1}
+                      </span>
+                    </span>
+                    <h3 className="mt-4 font-heading text-lg font-semibold uppercase tracking-wide">{t.title}</h3>
+                    <p className="mt-1 max-w-[16rem] text-sm leading-relaxed text-[var(--text-secondary)]">{t.body}</p>
+                  </li>
+                );
+              })}
             </ol>
-            <p className="mt-6 text-sm text-[var(--text-secondary)]">
-              <span className="text-[var(--text-primary)]">Plus live Q&amp;A:</span> ask Dr. Daniel and Farel anything about buying in China.
+            <p className="mt-12 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--text-secondary)]">
+              <MessageCircleQuestion className="h-4 w-4 text-[var(--green-bright)]" aria-hidden="true" />
+              Plus live Q&amp;A: bring your questions
             </p>
           </div>
         </section>
@@ -160,11 +169,11 @@ export default function MasterclassPage() {
         <section className="border-t border-[var(--border)] bg-[var(--background-elevated)] py-16 lg:py-20" aria-labelledby="for-heading">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--green-bright)]">Who it&apos;s for</p>
-              <h2 id="for-heading" className="mt-2 font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-                Don&apos;t come to China alone. Come organised.
+              <p className={eyebrow}>Who it&apos;s for</p>
+              <h2 id="for-heading" className={h2}>
+                Don&apos;t come to China alone. <span className="text-[var(--gold)]">Come organised.</span>
               </h2>
-              <ul className="mt-8 space-y-3">
+              <ul className="mt-7 space-y-3">
                 {masterclass.audience.map((a) => (
                   <li key={a} className="flex items-start gap-3">
                     <Check className="mt-0.5 h-5 w-5 shrink-0 text-[var(--green-bright)]" aria-hidden="true" />
@@ -190,26 +199,24 @@ export default function MasterclassPage() {
 
         {/* ── Hosts ── */}
         <section className="border-t border-[var(--border)] py-16 lg:py-20" aria-labelledby="hosts-heading">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--green-bright)]">Your hosts</p>
-            <h2 id="hosts-heading" className="mt-2 font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-              Learn from the team behind the China–Africa Summit
+          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
+            <p className={eyebrow}>Your hosts</p>
+            <h2 id="hosts-heading" className={h2}>
+              Learn from the people who bring <span className="text-[var(--gold)]">Africa to Guangzhou</span>
             </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {masterclass.hosts.map((h) => (
-                <div key={h.name} className="flex gap-5 rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+                <div key={h.name} className="flex flex-col items-center rounded-sm border border-[var(--border)] bg-[var(--surface)] p-6">
                   <Image
                     src={h.image}
                     alt={h.name}
-                    width={112}
-                    height={112}
-                    className="h-28 w-28 shrink-0 rounded-sm bg-[var(--surface-secondary)] object-cover object-top"
+                    width={120}
+                    height={120}
+                    className="h-28 w-28 rounded-full border-2 border-[var(--gold)] bg-[var(--surface-secondary)] object-cover object-top"
                   />
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold uppercase tracking-wide">{h.name}</h3>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--gold)]">{h.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{h.bio}</p>
-                  </div>
+                  <h3 className="mt-4 font-heading text-lg font-semibold uppercase tracking-wide">{h.name}</h3>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--gold)]">{h.role}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{h.bio}</p>
                 </div>
               ))}
             </div>
@@ -219,10 +226,12 @@ export default function MasterclassPage() {
         {/* ── Proof from 2026 ── */}
         <section className="border-t border-[var(--border)] bg-[var(--background-elevated)] py-16 lg:py-20" aria-labelledby="proof-heading">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--green-bright)]">Guangzhou, October 2026</p>
-            <h2 id="proof-heading" className="mt-2 font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-              What our 2026 delegates said
-            </h2>
+            <div className="text-center">
+              <p className={eyebrow}>Guangzhou, October 2026</p>
+              <h2 id="proof-heading" className={h2}>
+                They came with us. <span className="text-[var(--gold)]">Here&apos;s what they said.</span>
+              </h2>
+            </div>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {quotes.map((t) => (
                 <figure key={t.id} className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-6">
@@ -250,35 +259,27 @@ export default function MasterclassPage() {
         {/* ── The summit (what the masterclass leads to) ── */}
         <section className="border-t border-[var(--border)] py-16 lg:py-20" aria-labelledby="summit-heading">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="rounded-sm border border-[var(--gold)]/40 bg-gradient-to-br from-[var(--green-dark)]/40 to-[var(--surface)] p-6 sm:p-10">
-              <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold)]">Ready to go?</p>
-              <h2 id="summit-heading" className="mt-2 max-w-3xl font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-                Come with us to Guangzhou in April 2027
+            <div className="rounded-sm border border-[var(--gold)]/40 bg-gradient-to-br from-[var(--green-dark)]/40 to-[var(--surface)] p-6 text-center sm:p-10">
+              <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-[var(--gold)]">Then come with us</p>
+              <h2 id="summit-heading" className={`${h2} mx-auto max-w-3xl`}>
+                Guangzhou, April 2027
               </h2>
-              <p className="mt-4 max-w-2xl text-[var(--text-secondary)]">
-                At the end of the masterclass we present the {nextSummit.eventName}: a week organised for African
-                buyers and business owners, with our team and Chinese partners at your side.
-              </p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mx-auto mt-6 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { icon: CalendarDays, text: nextSummit.dates },
-                  { icon: Store, text: "Canton Fair day with our Chinese partners" },
+                  { icon: Store, text: "Canton Fair day" },
                   { icon: Handshake, text: "B2B meetings in your sector" },
                   { icon: Factory, text: "Factory visits" },
                 ].map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold)]" aria-hidden="true" />
+                  <li key={text} className="flex items-center justify-center gap-2.5 text-sm text-[var(--text-primary)]">
+                    <Icon className="h-4 w-4 shrink-0 text-[var(--gold)]" aria-hidden="true" />
                     {text}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-                <MapPin className="h-4 w-4 text-[var(--green-bright)]" aria-hidden="true" />
-                {nextSummit.venue}, Guangzhou ·{" "}
-                <Link href="/" className="font-semibold text-[var(--green-bright)] hover:underline">
-                  See the summit
-                </Link>
-              </p>
+              <Link href="/" className="mt-6 inline-block text-sm font-semibold text-[var(--green-bright)] hover:underline">
+                See the summit →
+              </Link>
             </div>
           </div>
         </section>
@@ -286,7 +287,7 @@ export default function MasterclassPage() {
         {/* ── FAQ ── */}
         <section className="border-t border-[var(--border)] bg-[var(--background-elevated)] py-16 lg:py-20" aria-labelledby="faq-heading">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <h2 id="faq-heading" className="font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">Questions</h2>
+            <h2 id="faq-heading" className="text-center font-heading text-3xl font-bold uppercase tracking-tight sm:text-4xl">Questions</h2>
             <div className="mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
               {faqs.map((f) => (
                 <details key={f.q} className="group py-4">

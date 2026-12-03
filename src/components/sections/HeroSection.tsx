@@ -175,7 +175,10 @@ export default function HeroSection() {
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <p className="font-body text-xs font-medium text-white/70">
-                Double room $1,500 · Single room $2,000 · 5 nights at the hotel included
+                5 nights at the hotel included · Living in China?{" "}
+                <Link href="/register?delegate=local" className="underline underline-offset-2 hover:text-white">
+                  Register as a local delegate
+                </Link>
               </p>
             </div>
 

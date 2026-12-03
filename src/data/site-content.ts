@@ -52,8 +52,10 @@ export const siteConfig = {
 // Next edition, promoted on the homepage. Dates, venue, sectors and programme
 // shape come from the organisers' strategy call of 21 November 2026: five
 // nights, arrival Wed 14 April, departure Mon 19 April, at the 2026 hotel (the
-// working venue). Registration opened on 1 December 2026 with two passes,
-// $1,500 (double room) and $2,000 (single room); see passes2027.
+// working venue). Registration opened on 1 December 2026. Since 4 December
+// 2026 the site shows no prices (Dr. Daniel's call): people register as an
+// international or a local delegate, and the team emails the price and the
+// payment links afterwards. Prices and links stay in passes2027/chinaPass2027.
 export const nextSummit = {
   eventName: "China–Africa Business & Investment Summit 2027",
   dates: "14–19 April 2027",
@@ -65,7 +67,7 @@ export const nextSummit = {
   positioning: "Business & investment opportunities in five sectors",
   metaTitle: "China–Africa Business & Investment Summit 2027 | MEEI Program",
   metaDescription:
-    "The China–Africa Business & Investment Summit returns to Guangzhou on 14–19 April 2027: the Canton Fair, a summit day with B2B meetings in five sectors, factory visits and an award night. Registration is open: $1,500 with a double room, $2,000 with a single room.",
+    "The China–Africa Business & Investment Summit returns to Guangzhou on 14–19 April 2027: the Canton Fair, a summit day with B2B meetings in five sectors, factory visits and an award night. Registration is open for international delegates and for people already living in China.",
 };
 
 // The five focus sectors agreed on 21 November 2026. Registration asks each
@@ -162,7 +164,9 @@ export const programme2027: ProgrammeDay2027[] = [
   },
 ];
 
-// The two 2027 passes, set by the organisers on 1 December 2026. Card payments
+// The two 2027 passes, set by the organisers on 1 December 2026. Not shown on
+// the site since 4 December 2026: /api/register uses them to build each
+// registrant's prefilled payment links, which the team emails. Card payments
 // go through Stripe payment links on HONVOH LLC's account (moved from MANDE on
 // 3 December 2026); the site adds the delegate's email and Airtable record id
 // to the link so each payment can be matched to its registration.
@@ -188,8 +192,8 @@ export const passes2027: Pass2027[] = [
 ];
 
 // The In-China Pass, set by the organisers on 3 December 2026, for people who
-// already live in China: the summit day and the award night, no hotel. It sits
-// apart from passes2027 so it doesn't appear on the homepage or /register.
+// already live in China: the summit day and the award night, no hotel. Not
+// shown on the site; local delegates get it by email after registering.
 export const chinaPass2027: Pass2027 = {
   id: "china",
   name: "In-China Pass",
@@ -204,6 +208,42 @@ export const chinaPassIncludes2027 = [
   "Summit Day with B2B meetings in your sector, Friday 16 April",
   "Closing Ceremony & Award Night, Sunday 18 April",
   "At the Vienna International Hotel, Guangzhou",
+];
+
+// The two ways to register since 4 December 2026, chosen on /register and
+// saved as "Delegate Type" in Airtable. No prices on the site.
+export type DelegateTypeId = "international" | "local";
+export const delegateTypes2027: {
+  id: DelegateTypeId;
+  name: string;
+  tagline: string;
+  airtable: string;
+  includes: string[];
+}[] = [
+  {
+    id: "international",
+    name: "International delegate",
+    tagline: "You travel to China for the full week",
+    airtable: "International delegate",
+    includes: [
+      "5 nights at the Vienna International Hotel",
+      "Welcome party, Canton Fair day, factory visits",
+      "Summit day with B2B meetings in your sector",
+      "Closing ceremony and award night",
+      "Invitation letter for your visa",
+    ],
+  },
+  {
+    id: "local",
+    name: "Local delegate",
+    tagline: "You already live in China",
+    airtable: "Local delegate (in China)",
+    includes: [
+      "Summit day with B2B meetings in your sector, Friday 16 April",
+      "Closing ceremony and award night, Sunday 18 April",
+      "No hotel: you join us at the venue",
+    ],
+  },
 ];
 
 export const chinaPassExcludes2027 = [
@@ -233,13 +273,13 @@ export const passExcludes2027 = [
 export const registrationRules2027 = [
   {
     id: "room",
-    title: "Choose your room",
-    body: "$1,500 with a double room shared with another delegate, or $2,000 with a single room. Both include 5 nights at the hotel.",
+    title: "Register in 2 minutes",
+    body: "Tell us whether you travel to China or already live there, and pick your sector.",
   },
   {
     id: "online",
-    title: "Paid in full, before arrival",
-    body: "Pay by card online or by bank transfer. Your place is confirmed once payment is complete. There is no payment on arrival.",
+    title: "Get your pass details by email",
+    body: "We email you the price for your pass and how to pay, by card or bank transfer. You pay in full before arrival.",
   },
   {
     id: "sector",
@@ -805,7 +845,7 @@ export const faqs: FAQ[] = [
     id: "pricing",
     question: "How much does it cost, and how do I pay?",
     answer:
-      "The delegate pass costs $1,500 with a double room shared with another delegate, or $2,000 with a single room. Both include 5 nights at the Vienna International Hotel and the full programme. You pay in full before arrival, by card online or by bank transfer.",
+      "Register first: tell us whether you are an international delegate or already live in China. We then email you the price for your pass and how to pay, by card online or by bank transfer. You pay in full before arrival.",
   },
   {
     id: "visa",

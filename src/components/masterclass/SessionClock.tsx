@@ -28,7 +28,7 @@ export function useLocalSessionTime(): string | null {
   return local;
 }
 
-export default function SessionClock() {
+export default function SessionClock({ center = false }: { center?: boolean }) {
   const [now, setNow] = useState<number | null>(null);
   const local = useLocalSessionTime();
 
@@ -41,9 +41,9 @@ export default function SessionClock() {
   const started = now !== null && now >= START;
 
   return (
-    <div className="rounded-sm border border-[var(--gold)]/40 bg-black/35 p-4 backdrop-blur-sm sm:p-5">
+    <div className={`rounded-sm border border-[var(--gold)]/40 bg-black/35 p-4 backdrop-blur-sm sm:p-5 ${center ? "text-center" : ""}`}>
       <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--gold)]">
-        Free · Live on {masterclass.platform} · {masterclass.durationMinutes} minutes
+        Live on {masterclass.platform} · {masterclass.durationMinutes} minutes
       </p>
       <p className="mt-2 font-heading text-lg font-semibold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
         {formatSession(new Date(START), masterclass.timeZone)} · {masterclass.timeZoneLabel}
@@ -58,7 +58,7 @@ export default function SessionClock() {
           This session has started. Register and we&apos;ll tell you about the next one.
         </p>
       ) : (
-        <div className="mt-4 grid max-w-xs grid-cols-4 gap-2" role="timer" aria-label="Time left before the masterclass starts">
+        <div className={`mt-4 grid max-w-xs grid-cols-4 gap-2 ${center ? "mx-auto" : ""}`} role="timer" aria-label="Time left before the masterclass starts">
           {parts(now === null ? START - START : START - now).map(([v, label]) => (
             <div key={label} className="rounded-sm border border-white/10 bg-white/5 px-1 py-2 text-center">
               <span className="block font-heading text-2xl font-bold tabular-nums text-[var(--text-primary)]">

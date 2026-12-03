@@ -5,7 +5,6 @@ import {
   siteConfig,
   nextSummit,
   contactDetails,
-  passes2027,
   passIncludes2027,
   passExcludes2027,
 } from "@/data/site-content";
@@ -61,17 +60,8 @@ export default function RefundPolicyPage() {
               1. Package Fee
             </h2>
             <p className="mb-4">
-              The Summit Delegate Pass is priced per delegate at{" "}
-              {passes2027.map((pass, i) => (
-                <span key={pass.id}>
-                  {i > 0 && " or "}
-                  <span className="font-semibold text-[var(--text-primary)]">
-                    USD {pass.priceDisplay.replace("$", "")}
-                  </span>{" "}
-                  ({pass.name.toLowerCase()})
-                </span>
-              ))}
-              , paid in full before arrival.
+              The Summit Delegate Pass fee is the amount sent to you by email after you register, for
+              the pass and room you choose. It is paid in full before arrival.
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
