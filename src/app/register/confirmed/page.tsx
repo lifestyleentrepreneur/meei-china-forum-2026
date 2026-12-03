@@ -11,9 +11,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RegistrationPaidPage() {
-  const waMessage =
-    "Hello MEEI Program, I've just paid my delegate pass for the China–Africa Business & Investment Summit 2027.";
+export default async function RegistrationPaidPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ room?: string }>;
+}) {
+  // The In-China Pass link adds ?room=china: no hotel, no visa letter.
+  const isChinaPass = (await searchParams).room === "china";
+  const waMessage = `Hello MEEI Program, I've just paid my ${
+    isChinaPass ? "In-China Pass" : "delegate pass"
+  } for the China–Africa Business & Investment Summit 2027.`;
 
   return (
     <main
@@ -32,9 +39,9 @@ export default function RegistrationPaidPage() {
           Payment received, thank you
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-          Your place for {nextSummit.dates} in Guangzhou is confirmed. Stripe has emailed you a
-          receipt, and the MEEI Program team will email you the next steps, including your invitation
-          letter for the visa.
+          {isChinaPass
+            ? "Your In-China Pass for the Summit Day (Friday 16 April) and the Award Night (Sunday 18 April) in Guangzhou is confirmed. Stripe has emailed you a receipt, and the MEEI Program team will email you the next steps."
+            : `Your place for ${nextSummit.dates} in Guangzhou is confirmed. Stripe has emailed you a receipt, and the MEEI Program team will email you the next steps, including your invitation letter for the visa.`}
         </p>
 
         <div className="mt-6 border-t border-[var(--border)] pt-5">

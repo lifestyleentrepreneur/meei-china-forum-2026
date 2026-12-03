@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { passes2027, focusSectors2027 } from "@/data/site-content";
+import { passes2027, chinaPass2027, focusSectors2027 } from "@/data/site-content";
 
 const AIRTABLE_API = "https://api.airtable.com/v0";
-// 2027 paid registrations have their own table, so the 2026 table is left as it
-// was. The in-China form (a 2026 page) still writes to the 2026 table.
+// 2027 paid registrations (Delegate Pass and In-China Pass) have their own
+// table, so the 2026 table is left as it was. The 2026 in-China form
+// (/register/in-china, no payment) still writes to the 2026 table.
 const REGISTRATIONS_2027_TABLE =
   process.env.AIRTABLE_REGISTRATIONS_2027_TABLE || "Registrations-AfricaChinaSummit-2027";
 const SECTOR_OPTIONS = [...focusSectors2027.map((s) => s.title), "Other"];
@@ -64,10 +65,12 @@ export async function POST(req: Request) {
   // Next-edition waitlist (April 2027): its own table. The waitlist form skips
   // dietary and notes, and the table has no pass or payment columns.
   const waitlist = data.registrationType === "waitlist";
-  // Paid 2027 delegate registration (the /register page).
+  // People already living in China: the $200 In-China Pass (/register/china).
+  const chinaPass = data.registrationType === "china-pass";
+  // Paid 2027 registration: the /register page or the In-China Pass.
   const delegate2027 = !inChina && !waitlist;
 
-  const pass = passes2027.find((p) => p.id === data.room);
+  const pass = chinaPass ? chinaPass2027 : passes2027.find((p) => p.id === data.room);
   const sectors = Array.isArray(data.sectors)
     ? data.sectors.filter((s) => SECTOR_OPTIONS.includes(s))
     : [];
@@ -96,7 +99,7 @@ export async function POST(req: Request) {
     Company: data.company ?? "",
     "Job Title": data.jobTitle ?? "",
     "B2B Interest": data.b2bInterest ?? "",
-    "Needs Visa Support": inChina ? "No (already in China)" : data.visaInfo ?? "",
+    "Needs Visa Support": inChina || chinaPass ? "No (already in China)" : data.visaInfo ?? "",
     Consent: !!data.consent,
   };
 

@@ -18,7 +18,9 @@ import { countryLabels } from "@/data/countries-i18n";
 // payment step). English only for now.
 // "in-china": selected participants already in China — no visa, no payment.
 // "waitlist": next-edition waitlist — visa question kept, no payment.
-export type RegistrationVariant = "standard" | "in-china" | "waitlist";
+// "china-pass": the $200 In-China Pass for people living in China — sectors,
+// no visa question, then the payment step. English only for now.
+export type RegistrationVariant = "standard" | "in-china" | "waitlist" | "china-pass";
 
 interface FormData {
   firstName: string;
@@ -79,10 +81,10 @@ const delegateCopy = {
 function validate(
   data: FormData,
   t: RegistrationCopy["form"]["errors"],
-  delegate: boolean
+  { needsRoom, needsSectors }: { needsRoom: boolean; needsSectors: boolean }
 ): Errors {
   const errors: Errors = {};
-  if (delegate && !data.room) errors.room = delegateCopy.roomError;
+  if (needsRoom && !data.room) errors.room = delegateCopy.roomError;
   if (!data.firstName.trim()) errors.firstName = t.firstName;
   if (!data.lastName.trim()) errors.lastName = t.lastName;
   if (!data.email.trim()) {
@@ -93,7 +95,7 @@ function validate(
   if (!data.phone.trim()) errors.phone = t.phone;
   if (!data.country.trim()) errors.country = t.country;
   if (!data.nationality.trim()) errors.nationality = t.nationality;
-  if (delegate && data.sectors.length === 0) errors.sectors = delegateCopy.sectorsError;
+  if (needsSectors && data.sectors.length === 0) errors.sectors = delegateCopy.sectorsError;
   if (!data.b2bInterest) errors.b2bInterest = t.b2bInterest;
   if (!data.consent) errors.consent = t.consent;
   return errors;
@@ -108,11 +110,16 @@ export default function RegistrationForm({
 }) {
   const inChina = variant === "in-china";
   const waitlist = variant === "waitlist";
-  const delegate = !inChina && !waitlist;
+  const chinaPass = variant === "china-pass";
+  // Delegate Pass: choose a room. Both paid variants pick sectors and pay.
+  const delegate = variant === "standard";
+  const paid = delegate || chinaPass;
   const t = registrationCopy[locale].form;
   // [stored English value, displayed label]
   const countryOptions = locale === "en" ? countries.map((c) => [c, c]) : countryLabels[locale];
-  const [form, setForm] = useState<FormData>(initialForm);
+  const [form, setForm] = useState<FormData>(
+    chinaPass ? { ...initialForm, country: "China" } : initialForm
+  );
 
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -172,7 +179,7 @@ export default function RegistrationForm({
       Object.keys(form).map((k) => [k, true])
     ) as Partial<Record<keyof FormData, boolean>>;
     setTouched(allTouched);
-    const errs = validate(form, t.errors, delegate);
+    const errs = validate(form, t.errors, { needsRoom: delegate, needsSectors: paid });
     setErrors(errs);
 
     if (Object.keys(errs).length > 0) {
@@ -214,7 +221,7 @@ export default function RegistrationForm({
   const errorClass = "mt-1 flex items-center gap-1 text-xs text-[var(--red-primary)]";
 
   if (status === "success") {
-    if (inChina || waitlist) {
+    if (!paid) {
       return (
         <RegistrationConfirmed
           name={`${form.firstName} ${form.lastName}`.trim()}
@@ -228,7 +235,7 @@ export default function RegistrationForm({
         recordId={recordId}
         name={`${form.firstName} ${form.lastName}`.trim()}
         email={form.email.trim()}
-        room={form.room}
+        room={chinaPass ? "china" : form.room}
       />
     );
   }
@@ -577,7 +584,7 @@ export default function RegistrationForm({
               </div>
             </div>
 
-            {delegate ? (
+            {paid ? (
               <div>
                 <span className={`${labelClass} block`}>
                   {delegateCopy.sectorsLabel}{" "}
@@ -673,7 +680,7 @@ export default function RegistrationForm({
             </div>
 
             {/* Already in China, no visa needed */}
-            {!inChina && (
+            {!inChina && !chinaPass && (
               <div className="flex items-start gap-3">
                 <input
                   id="field-needsVisa"

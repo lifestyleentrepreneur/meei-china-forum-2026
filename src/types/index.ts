@@ -152,7 +152,7 @@ export interface ProgrammeDay2027 {
   flagship?: boolean;
 }
 
-export type PassId2027 = "double" | "single";
+export type PassId2027 = "double" | "single" | "china";
 
 export interface Pass2027 {
   id: PassId2027;
@@ -163,6 +163,6 @@ export interface Pass2027 {
   roomNote: string;
   /** Option name in the Airtable "Room Type" field. */
   airtableRoom: string;
-  /** Stripe payment link (MANDE account). */
+  /** Stripe payment link (HONVOH LLC account since 2026-12-03). */
   stripeUrl: string;
 }

@@ -163,9 +163,9 @@ export const programme2027: ProgrammeDay2027[] = [
 ];
 
 // The two 2027 passes, set by the organisers on 1 December 2026. Card payments
-// go through Stripe payment links on the MANDE account (Farel's), created the
-// same day; the site adds the delegate's email and Airtable record id to the
-// link so each payment can be matched to its registration.
+// go through Stripe payment links on HONVOH LLC's account (moved from MANDE on
+// 3 December 2026); the site adds the delegate's email and Airtable record id
+// to the link so each payment can be matched to its registration.
 export const passes2027: Pass2027[] = [
   {
     id: "double",
@@ -174,7 +174,7 @@ export const passes2027: Pass2027[] = [
     priceDisplay: "$1,500",
     roomNote: "Your room is shared with another delegate",
     airtableRoom: "Double room (shared)",
-    stripeUrl: "https://buy.stripe.com/9B6aER9Qdb2y5y9cMQ8Ra0s",
+    stripeUrl: "https://buy.stripe.com/9B63cv2AW4vq4Jh3g93Ru0p",
   },
   {
     id: "single",
@@ -183,8 +183,33 @@ export const passes2027: Pass2027[] = [
     priceDisplay: "$2,000",
     roomNote: "A private room for you alone",
     airtableRoom: "Single room",
-    stripeUrl: "https://buy.stripe.com/9B628l5zXb2y9Op9AE8Ra0t",
+    stripeUrl: "https://buy.stripe.com/6oUcN5a3o6Dy7Vt2c53Ru0q",
   },
+];
+
+// The In-China Pass, set by the organisers on 3 December 2026, for people who
+// already live in China: the summit day and the award night, no hotel. It sits
+// apart from passes2027 so it doesn't appear on the homepage or /register.
+export const chinaPass2027: Pass2027 = {
+  id: "china",
+  name: "In-China Pass",
+  price: 200,
+  priceDisplay: "$200",
+  roomNote: "For people already living in China. No hotel room",
+  airtableRoom: "In-China Pass (no hotel)",
+  stripeUrl: "https://buy.stripe.com/5kQ3cv5N86Dyb7FdUN3Ru0r",
+};
+
+export const chinaPassIncludes2027 = [
+  "Summit Day with B2B meetings in your sector, Friday 16 April",
+  "Closing Ceremony & Award Night, Sunday 18 April",
+  "At the Vienna International Hotel, Guangzhou",
+];
+
+export const chinaPassExcludes2027 = [
+  "Hotel nights",
+  "Welcome party, Canton Fair day and factory visits (Delegate Pass only)",
+  "Travel to and within Guangzhou",
 ];
 
 // What every 2027 pass includes. Only what the agreed programme and the room

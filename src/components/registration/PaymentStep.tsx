@@ -14,7 +14,7 @@ import {
   CreditCard,
   ExternalLink,
 } from "lucide-react";
-import { paymentConfig, passes2027 } from "@/data/site-content";
+import { paymentConfig, passes2027, chinaPass2027 } from "@/data/site-content";
 
 function waLink(number: string, message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -60,7 +60,9 @@ export default function PaymentStep({
   email: string;
   room: string;
 }) {
-  const pass = passes2027.find((p) => p.id === room) ?? passes2027[0];
+  const pass = [...passes2027, chinaPass2027].find((p) => p.id === room) ?? passes2027[0];
+  // In-China Pass holders already live in China: no visa, so no visa-refund terms.
+  const isChinaPass = pass.id === "china";
   // Stripe payment links accept a prefilled email and a reference, so each card
   // payment can be matched to its Airtable registration.
   const cardParams = new URLSearchParams();
@@ -71,7 +73,7 @@ export default function PaymentStep({
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState<"idle" | "uploading" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const [acknowledged, setAcknowledged] = useState(false);
+  const [acknowledged, setAcknowledged] = useState(isChinaPass);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const waMessage = `Hello MEEI Program, I'm ${name || "a delegate"}. I've registered for the China–Africa Business & Investment Summit 2027 (${pass.name}, ${pass.priceDisplay}) and would like to submit my proof of payment.`;
@@ -143,11 +145,14 @@ export default function PaymentStep({
           {pass.priceDisplay} USD
         </p>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Delegate Pass, {pass.name}: 5 nights at the hotel and the full programme
+          {isChinaPass
+            ? "In-China Pass: Summit Day (Fri 16 April) and Award Night (Sun 18 April), no hotel"
+            : `Delegate Pass, ${pass.name}: 5 nights at the hotel and the full programme`}
         </p>
       </div>
 
-      {/* Payment & Visa Refund acknowledgment */}
+      {/* Payment & Visa Refund acknowledgment (not for the In-China Pass) */}
+      {!isChinaPass && (
       <div className="rounded-sm border border-[var(--gold)] bg-[var(--gold)]/10 p-5">
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold)]" aria-hidden="true" />
@@ -189,6 +194,7 @@ export default function PaymentStep({
           </span>
         </label>
       </div>
+      )}
 
       {/* Locked hint until the disclaimer is acknowledged */}
       {!acknowledged && (
