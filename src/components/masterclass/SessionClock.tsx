@@ -45,7 +45,7 @@ export default function SessionClock({ center = false }: { center?: boolean }) {
       <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--gold)]">
         Live on {masterclass.platform} · {masterclass.durationMinutes} minutes
       </p>
-      <p className="mt-2 font-heading text-lg font-semibold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
+      <p className="mt-2 font-heading text-base font-semibold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
         {formatSession(new Date(START), masterclass.timeZone)} · {masterclass.timeZoneLabel}
       </p>
       {local && (
@@ -64,7 +64,7 @@ export default function SessionClock({ center = false }: { center?: boolean }) {
               <span className="block font-heading text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                 {now === null ? "--" : String(v).padStart(2, "0")}
               </span>
-              <span className="block text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">{label}</span>
+              <span className="block text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">{label}</span>
             </div>
           ))}
         </div>

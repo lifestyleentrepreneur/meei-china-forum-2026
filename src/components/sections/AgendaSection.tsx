@@ -38,7 +38,7 @@ export default function AgendaSection() {
                 : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--green-dark)] hover:text-[var(--text-primary)]"
             }`}
           >
-            <span className="block font-body text-[10px] font-semibold uppercase tracking-wider text-[var(--green-bright)]">
+            <span className="block font-body text-[11px] font-semibold uppercase tracking-wider text-[var(--green-bright)]">
               {d.date}
             </span>
             <span className="block font-body text-xs font-semibold uppercase tracking-wide">
@@ -55,7 +55,7 @@ export default function AgendaSection() {
         aria-labelledby={`tab-${day.id}`}
       >
         <div className="mb-4 inline-flex items-center gap-2 rounded-sm border border-[var(--green-dark)] bg-[var(--green-dark)]/20 px-3 py-1">
-          <span className="font-body text-[10px] font-semibold uppercase tracking-wider text-[var(--green-bright)]">
+          <span className="font-body text-[11px] font-semibold uppercase tracking-wider text-[var(--green-bright)]">
             {day.theme}
           </span>
         </div>

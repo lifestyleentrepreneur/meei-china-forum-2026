@@ -32,7 +32,7 @@ export default function VenueSection() {
       />
 
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-1 font-body text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-1 font-body text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
           <MapPin className="h-3 w-3" aria-hidden="true" />
           Guangzhou, China
         </span>

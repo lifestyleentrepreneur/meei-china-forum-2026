@@ -152,7 +152,7 @@ export default function MasterclassForm() {
   };
 
   const input =
-    "mt-1 block w-full rounded-sm border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/50 focus:border-[var(--green-bright)] focus:outline-none focus:ring-2 focus:ring-[var(--green-bright)]";
+    "mt-1 block w-full rounded-sm border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/50 focus:border-[var(--green-bright)] focus:outline-none focus:ring-2 focus:ring-[var(--green-bright)]";
   const label = "block text-sm font-medium text-[var(--text-primary)]";
   const err = (k: keyof Form) =>
     errors[k] ? (

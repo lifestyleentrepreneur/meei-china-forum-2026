@@ -153,7 +153,7 @@ export default function WhoShouldAttendSection() {
 
                 {/* Title */}
                 <h3
-                  className="mb-2 font-body text-[10px] font-bold uppercase tracking-[0.1em] sm:text-[11.5px] sm:tracking-[0.13em]"
+                  className="mb-2 font-body text-[11px] font-bold uppercase tracking-[0.1em] sm:text-[11.5px] sm:tracking-[0.13em]"
                   style={{ color: "#0B1B24" }}
                 >
                   {type.title}

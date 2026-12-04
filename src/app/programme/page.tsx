@@ -83,7 +83,7 @@ export default function ProgrammePage() {
                     {day.theme}
                   </span>
                   {day.flagship && (
-                    <span className="self-center rounded-full bg-[var(--gold)] px-2 py-0.5 font-body text-[9px] font-bold uppercase tracking-[0.14em] text-[#1C2E20]">
+                    <span className="self-center rounded-full bg-[var(--gold)] px-2 py-0.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C2E20]">
                       Flagship
                     </span>
                   )}
@@ -132,7 +132,7 @@ export default function ProgrammePage() {
                           <p className="font-body text-[15px] font-semibold leading-snug text-[#F4F4EF]">
                             {session.title}
                             {session.tag && (
-                              <span className="ml-2 inline-block rounded-full border border-[var(--green-bright)] px-2 py-px align-middle text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--green-bright)]">
+                              <span className="ml-2 inline-block rounded-full border border-[var(--green-bright)] px-2 py-px align-middle text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--green-bright)]">
                                 {session.tag}
                               </span>
                             )}

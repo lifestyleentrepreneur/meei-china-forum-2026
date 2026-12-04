@@ -64,7 +64,7 @@ export default function ContactSection() {
                 <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
                   {contactDetails.phones.map((phone) => (
                     <div key={phone.number}>
-                      <p className="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                      <p className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
                         {phone.label}
                       </p>
                       <a

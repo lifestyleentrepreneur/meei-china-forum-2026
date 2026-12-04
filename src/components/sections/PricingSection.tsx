@@ -42,13 +42,13 @@ export default function PricingSection() {
             return (
               <li
                 key={type.id}
-                className="flex flex-col rounded-3xl border px-7 py-8 sm:px-9"
+                className="flex flex-col rounded-3xl border px-5 py-7 sm:px-9 sm:py-8"
                 style={{ borderColor: `${accent}73`, background: "rgba(12,17,20,0.82)" }}
               >
                 <p className="mb-1 font-body text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: accent }}>
                   {type.tagline}
                 </p>
-                <h3 className="font-heading text-2xl font-bold uppercase text-white">{type.name}</h3>
+                <h3 className="font-heading text-[1.6rem] font-bold uppercase leading-tight text-white sm:text-2xl">{type.name}</h3>
                 <ul className="mt-5 flex flex-1 flex-col gap-2.5" role="list">
                   {type.includes.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
@@ -59,10 +59,10 @@ export default function PricingSection() {
                 </ul>
                 <Link
                   href={`/register?delegate=${type.id}`}
-                  className="group mt-7 inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-body text-base font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                  className="group mt-7 inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 font-body text-base font-semibold text-white transition-all duration-200 hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                   style={{ background: "linear-gradient(135deg, #078442 0%, #00A85A 100%)" }}
                 >
-                  Register as {type.name.toLowerCase()}
+                  Register now<span className="sr-only">: {type.name.toLowerCase()}</span>
                   <ArrowRight
                     className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
                     aria-hidden="true"

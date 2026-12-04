@@ -120,7 +120,7 @@ export default function Footer() {
                     className="text-xs text-[#9DA89F] transition-colors hover:text-[#F4F4EF]"
                   >
                     {phone.display}
-                    <span className="ml-1 text-[10px] text-[#9DA89F]/60">({phone.label})</span>
+                    <span className="ml-1 text-[11px] text-[#9DA89F]/60">({phone.label})</span>
                   </a>
                 </li>
               ))}
@@ -153,7 +153,7 @@ export default function Footer() {
               className="mt-7 rounded-xl p-4"
               style={{ background: "#0B1710", border: "1px solid rgba(53,194,74,0.14)" }}
             >
-              <p className="mb-0.5 font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-[#47c34f]">
+              <p className="mb-0.5 font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#47c34f]">
                 {nextSummit.dates}
               </p>
               <p className="font-heading text-sm font-semibold text-[#F4F4EF]">

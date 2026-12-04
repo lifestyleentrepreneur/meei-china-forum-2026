@@ -51,7 +51,7 @@ function Bubble({
         </span>
       </div>
       <span
-        className="font-body text-[9px] font-semibold uppercase tracking-[0.2em]"
+        className="font-body text-[11px] font-semibold uppercase tracking-[0.2em]"
         style={{
           color: light ? "rgba(0,0,0,0.55)" : "rgba(255,255,255,0.85)",
           textShadow,

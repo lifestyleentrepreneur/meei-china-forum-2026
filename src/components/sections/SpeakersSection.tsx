@@ -46,7 +46,7 @@ export default function SpeakersSection() {
               </div>
 
               <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <p className="font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold)] sm:text-[11px]">
+                <p className="font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold)] sm:text-[11px]">
                   {speaker.session}
                 </p>
                 <h3 className="mt-2 font-heading text-base font-semibold uppercase leading-tight tracking-wide text-[var(--text-primary)] sm:text-lg">

@@ -240,7 +240,7 @@ export default async function OpportunityDetailPage({ params }: Props) {
                       border: "1px solid rgba(53,194,74,0.16)",
                     }}
                   >
-                    <p className="mb-2 font-body text-[10px] font-semibold uppercase tracking-[0.22em] text-[#47c34f]">
+                    <p className="mb-2 font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#47c34f]">
                       {nextSummit.dates}
                     </p>
                     <h3 className="mb-2 font-heading text-lg font-bold text-[#F4F4EF]">
@@ -278,7 +278,7 @@ export default async function OpportunityDetailPage({ params }: Props) {
                 >
                   <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
                   <span>
-                    <span className="block text-[10px] uppercase tracking-widest text-[#9DA89F]/60">Previous</span>
+                    <span className="block text-[11px] uppercase tracking-widest text-[#9DA89F]/60">Previous</span>
                     {prev.title}
                   </span>
                 </Link>
@@ -297,7 +297,7 @@ export default async function OpportunityDetailPage({ params }: Props) {
                   className="group flex items-center gap-2 text-right text-sm font-medium text-[#9DA89F] transition-colors hover:text-[#47c34f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 focus-visible:rounded"
                 >
                   <span>
-                    <span className="block text-[10px] uppercase tracking-widest text-[#9DA89F]/60">Next</span>
+                    <span className="block text-[11px] uppercase tracking-widest text-[#9DA89F]/60">Next</span>
                     {next.title}
                   </span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

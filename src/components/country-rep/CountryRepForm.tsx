@@ -163,7 +163,7 @@ export default function CountryRepForm() {
   };
 
   const inputClass = (field: keyof FormData) =>
-    `mt-1 block w-full rounded-sm border bg-[var(--background-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--green-bright)] focus:border-transparent ${
+    `mt-1 block w-full rounded-sm border bg-[var(--background-elevated)] px-3 py-2.5 text-base sm:text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--green-bright)] focus:border-transparent ${
       errors[field] && touched[field]
         ? "border-[var(--red-primary)]"
         : "border-[var(--border)] focus:border-[var(--green-bright)]"

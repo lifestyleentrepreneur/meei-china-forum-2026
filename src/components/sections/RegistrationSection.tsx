@@ -32,7 +32,7 @@ export default function RegistrationSection() {
             {pkg.badge && (
               <div className="absolute -top-2.5 right-4 flex items-center gap-1 rounded-full border border-[var(--gold)] bg-[var(--background)] px-2.5 py-0.5">
                 <Star className="h-2.5 w-2.5 text-[var(--gold)]" aria-hidden="true" />
-                <span className="font-body text-[9px] font-bold uppercase tracking-wider text-[var(--gold)]">
+                <span className="font-body text-[11px] font-bold uppercase tracking-wider text-[var(--gold)]">
                   {pkg.badge}
                 </span>
               </div>

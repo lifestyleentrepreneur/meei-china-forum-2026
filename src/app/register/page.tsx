@@ -43,7 +43,7 @@ export default function RegisterPage() {
 
       <main id="main-content">
         {/* Page header */}
-        <div className="border-b border-[var(--border)] bg-[var(--surface)] py-12">
+        <div className="border-b border-[var(--border)] bg-[var(--surface)] py-8 sm:py-12">
           <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 xl:px-12">
             <p className="mb-3 font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[var(--green-bright)]">
               MEEI Program · Registration
@@ -72,11 +72,11 @@ export default function RegisterPage() {
         </div>
 
         {/* Main content grid */}
-        <div className="mx-auto max-w-8xl px-4 py-12 sm:px-6 lg:px-8 xl:px-12">
+        <div className="mx-auto max-w-8xl px-3 py-6 sm:px-6 sm:py-12 lg:px-8 xl:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Form, left 8 columns */}
             <div className="lg:col-span-8">
-              <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+              <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-8">
                 <h2 className="mb-6 font-heading text-lg font-semibold uppercase tracking-wide text-[var(--text-primary)]">
                   Registration Form
                 </h2>

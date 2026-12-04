@@ -58,7 +58,7 @@ export default function ProgrammeSection() {
                   <CalendarDays className="h-4 w-4 text-[var(--green-bright)]" aria-hidden="true" />
                   {nextSummit.dates}
                 </span>
-                <span className="rounded-full border border-white/15 px-2.5 py-0.5 font-body text-[9px] font-bold uppercase tracking-[0.14em] text-[#9DA89F]">
+                <span className="rounded-full border border-white/15 px-2.5 py-0.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-[#9DA89F]">
                   Detailed timings to be announced
                 </span>
               </div>
@@ -89,7 +89,7 @@ export default function ProgrammeSection() {
                       >
                         {day.date}
                       </span>
-                      <span className="mt-1 font-body text-[9px] font-semibold uppercase tracking-[0.16em] text-[#9DA89F]">
+                      <span className="mt-1 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9DA89F]">
                         Apr
                       </span>
                     </div>
@@ -101,7 +101,7 @@ export default function ProgrammeSection() {
                           {day.weekday}
                         </span>
                         {day.flagship && (
-                          <span className="rounded-full bg-[var(--gold)] px-2 py-0.5 font-body text-[9px] font-bold uppercase tracking-[0.14em] text-[#1C2E20]">
+                          <span className="rounded-full bg-[var(--gold)] px-2 py-0.5 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C2E20]">
                             Summit day
                           </span>
                         )}
@@ -141,7 +141,7 @@ export default function ProgrammeSection() {
               border: "1px solid rgba(28,46,32,0.10)",
             }}
           >
-            <p className="mb-3 font-body text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--green-primary)]">
+            <p className="mb-3 font-body text-[11px] font-semibold uppercase tracking-[0.25em] text-[var(--green-primary)]">
               Venue
             </p>
 
